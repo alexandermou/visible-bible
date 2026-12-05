@@ -1,11 +1,11 @@
 # Per-language text for the link-preview cards (shared by the page and image builders).
 # code: (html lang, og:locale, slug, short name, tagline, stats line, full <title>, og:title, description, rtl)
 CARDS = {
-'zh': ('zh-CN','zh_CN','看得见的圣经','地图、图表与时间线中的圣经','66 卷书  ·  3,000 人物  ·  1,200 地点  ·  16 种语言',
-  '看得见的圣经：地图、图表与时间线中的圣经（16 种语言）','看得见的圣经：地图、图表与时间线中的圣经',
+'zh': ('zh-CN','zh_CN','看得见的圣经','地图、图表与时间线中的圣经故事','66 卷书  ·  3,000 人物  ·  1,200 地点  ·  16 种语言',
+  '看得见的圣经：地图、图表与时间线中的圣经故事（16 种语言）','看得见的圣经：地图、图表与时间线中的圣经故事',
   '66 卷书、约 3,000 位人物和 1,200 个地点，以互动地图、时间线和人物关系网呈现。免费，支持 16 种语言。',0),
-'zht': ('zh-TW','zh_TW','看得見的聖經','地圖、圖表與時間軸中的聖經','66 卷書  ·  3,000 人物  ·  1,200 地點  ·  16 種語言',
-  '看得見的聖經：地圖、圖表與時間軸中的聖經（16 種語言）','看得見的聖經：地圖、圖表與時間軸中的聖經',
+'zht': ('zh-TW','zh_TW','看得見的聖經','地圖、圖表與時間軸中的聖經故事','66 卷書  ·  3,000 人物  ·  1,200 地點  ·  16 種語言',
+  '看得見的聖經：地圖、圖表與時間軸中的聖經故事（16 種語言）','看得見的聖經：地圖、圖表與時間軸中的聖經故事',
   '66 卷書、約 3,000 位人物和 1,200 個地點，以互動地圖、時間軸和人物關係網呈現。免費，支援 16 種語言。',0),
 'fr': ('fr','fr_FR','La Bible visible','La Bible en cartes, graphiques et chronologies interactifs','66 livres  ·  3 000 personnes  ·  1 200 lieux  ·  16 langues',
   'La Bible visible : cartes, graphiques et chronologies interactifs de la Bible, en 16 langues','La Bible en cartes, graphiques et chronologies interactifs, en 16 langues',
