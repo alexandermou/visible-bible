@@ -18,7 +18,7 @@ def page(code,name,tag,stats,rtl):
 <style>.fit{{position:absolute;left:70px;width:1060px;white-space:nowrap;text-align:{al};direction:{d}}}.cv{{position:absolute;left:0;width:1200px;background:#0e1424}}</style>
 <div class="cv" style="top:50px;height:225px"></div><div class="cv" style="top:515px;height:115px"></div>
 {box(65,120,100,'#e8e6df',700,ser,name)}{box(190,56,38,'#b9bfd3',400,ser,tag)}
-{box(525,56,38,'#df8a1d',700,san,stats)}{box(587,36,26,'#8f97b0',400,san,'visiblebible.org/'+code)}
+{box(525,56,38,'#df8a1d',700,san,stats)}{box(587,36,26,'#8f97b0',400,san,'VisibleBible.org/'+code)}
 </body></html>'''
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
