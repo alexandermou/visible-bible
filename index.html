@@ -869,7 +869,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('#homebar [data-a
 
 (function(){const b=document.getElementById('gsb'),p=document.getElementById('gsearch'),ty=document.getElementById('gtype'),q=document.getElementById('gq'),sg=document.getElementById('gsug'),go=document.getElementById('ggo'),nav=document.querySelector('nav.top'),menu=document.getElementById('menu'),bg=document.getElementById('burger');if(!b||!p)return;
  const pos=()=>{p.style.top=nav.getBoundingClientRect().bottom+'px'},close=()=>{p.hidden=true;b.setAttribute('aria-expanded','false')};
- const lab=()=>{const en=L=='en';ty.options[0].text=en?'Person':t('n3');ty.options[1].text=en?'Book':t('n1');ty.options[2].text=en?'Place':t('n5');
+ const lab=()=>{const en=L=='en';const mn=k=>{const e=document.querySelector('#menu [data-i='+k+']');return e?e.textContent:''};ty.options[0].text=en?'Person':mn('n3')||'Person';ty.options[1].text=en?'Book':mn('n1')||'Book';ty.options[2].text=en?'Place':mn('n5')||'Place';
   q.placeholder=STL()?{person:SS('sp'),book:SS('sb'),place:SS('sl')}[ty.value]:''};
  const find=v=>{v=v.trim().toLowerCase();if(v.length<(/[一-鿿]/.test(v)?1:2))return[];
   if(ty.value=='book')return BK.map((_,i)=>i).filter(i=>(bn(i)+' '+BK[i].n).toLowerCase().includes(v)).slice(0,10).map(i=>({i,h:esc(bn(i))}));
