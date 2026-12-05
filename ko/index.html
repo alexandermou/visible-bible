@@ -662,15 +662,16 @@ const EN={};
 const SRCS=[["English", "King James Version (1769)"], ["简体中文", "和合本（1919），转为简体"], ["繁體中文", "和合本（1919）"], ["Français", "Bible Perret-Gentil et Rilliet (XIXᵉ siècle)"], ["Español", "Reina-Valera 1909"], ["Deutsch", "Elberfelder Bibel (1905, unrevidiert)"], ["Português", "Bíblia Livre — CC BY 3.0 BR"], ["Русский", "Синодальный перевод"], ["日本語", "口語訳（1955）・一部の節は電網聖書と文語訳で補完"], ["한국어", "개역성경"], ["Italiano", "Riveduta (1927)"], ["Ελληνικά", "Μετάφραση Νεόφυτου Βάμβα (1850)"], ["Türkçe", "Yorumsuz Türkçe Çeviri (YTC) — © 2023–2024 İsmail Serinken ve eBible.org, CC BY-ND 4.0"], ["עברית", "תנ״ך עברי מודרני וברית חדשה (eBible.org, נחלת הכלל)"], ["العربية", "ترجمة فاندايك (1865)"], ["Kiswahili", "Neno: Bibilia Takatifu — © 1984, 1989, 2009, 2015 Biblica, Inc., CC BY-SA 4.0"]];
 
 /* ---- Story of the day (English and Simplified Chinese) ---- */
-const STL=()=>L=='en'||L=='zh';
+const STL=()=>L=='en'||L=='zh'||L=='zht';
 const STR={en:{loc:'en-US',sub:'Explore the Bible via stories & visualization',foot:'Explore the Bible through stories, maps, people and timelines',brand:'The Visible Bible',kick:'Story of the day',today:'Today',yest:'Yesterday',prev:'Previous day',next:'Next day',share:'Share',sharel:'Share this story',read:r=>`Read ${r||'the passage'} →`,when:'When',where:'Where',who:'Who',tl:'timeline',tla:'Show this era on the timeline',whoq:'Who was this?',plq:'About this place',openm:'Open in Google Maps',openp:m=>`Open ${m} in Google Maps`,now:'Today: ',q1:' <i>(site widely accepted)</i>',q2:' <i>(site uncertain)</i>',arch:'Stories from the past 7 days',all:'All daily stories →',exp:'Explore the maps, people and timeline →',wk:['S','M','T','W','T','F','S'],pm:'Previous month',nm:'Next month',h1:'Daily stories',lead:"Tap a date to read that day's story, with its map, people and timeline.",back:"← Back to today's story",home:'Home',ds:'Daily stories',wait:'Preparing the infographic…',alt:'Infographic of the story',fail:'Sorry, the picture could not be made.',tip:'Tip: press and hold the picture to save it, or use Share to download it.',dlg:'Story infographic',lw:'WHO',lwh:'WHEN',lwr:'WHERE',tit:' · The Visible Bible',close:'Close',stitle:'Share',sp:'Find anyone, e.g. Ruth, Herod, Mary',sb:'Find a book, e.g. Ruth, Psalms',sl:'Find a place, e.g. Bethel, Jordan'},
-zh:{loc:'zh-CN',sub:'用故事与可视化探索圣经',foot:'通过故事、地图、人物和时间线探索圣经',brand:'看得见的圣经',kick:'每日故事',today:'今天',yest:'昨天',prev:'前一天',next:'后一天',share:'分享',sharel:'分享这个故事',read:r=>`阅读${r||'这段经文'} →`,when:'时间',where:'地点',who:'人物',tl:'时间线',tla:'在时间线上查看这个时代',whoq:'这是谁？',plq:'关于这个地点',openm:'在谷歌地图中打开',openp:m=>`在谷歌地图中打开${m}`,now:'今天：',q1:' <i>（位置为普遍接受的说法）</i>',q2:' <i>（位置存疑）</i>',arch:'最近 7 天的故事',all:'全部每日故事 →',exp:'探索地图、人物和时间线 →',wk:['日','一','二','三','四','五','六'],pm:'上个月',nm:'下个月',h1:'每日故事',lead:'点选日期，阅读当天的故事，以及相关的地图、人物和时间线。',back:'← 回到今天的故事',home:'首页',ds:'每日故事',wait:'正在生成长图……',alt:'故事长图',fail:'抱歉，图片生成失败。',tip:'提示：长按图片即可保存，或点分享来下载。',dlg:'故事长图',lw:'人物',lwh:'时间',lwr:'地点',tit:' · 看得见的圣经',close:'关闭',stitle:'分享',sp:'查找人物，例如 路得、希律、马利亚',sb:'查找书卷，例如 路得记、诗篇',sl:'查找地点，例如 伯特利、约旦'}};
+zh:{loc:'zh-CN',sub:'用故事与可视化探索圣经',foot:'通过故事、地图、人物和时间线探索圣经',brand:'看得见的圣经',kick:'每日故事',today:'今天',yest:'昨天',prev:'前一天',next:'后一天',share:'分享',sharel:'分享这个故事',read:r=>`阅读${r||'这段经文'} →`,when:'时间',where:'地点',who:'人物',tl:'时间线',tla:'在时间线上查看这个时代',whoq:'这是谁？',plq:'关于这个地点',openm:'在谷歌地图中打开',openp:m=>`在谷歌地图中打开${m}`,now:'今天：',q1:' <i>（位置为普遍接受的说法）</i>',q2:' <i>（位置存疑）</i>',arch:'最近 7 天的故事',all:'全部每日故事 →',exp:'探索地图、人物和时间线 →',wk:['日','一','二','三','四','五','六'],pm:'上个月',nm:'下个月',h1:'每日故事',lead:'点选日期，阅读当天的故事，以及相关的地图、人物和时间线。',back:'← 回到今天的故事',home:'首页',ds:'每日故事',wait:'正在生成长图……',alt:'故事长图',fail:'抱歉，图片生成失败。',tip:'提示：长按图片即可保存，或点分享来下载。',dlg:'故事长图',lw:'人物',lwh:'时间',lwr:'地点',tit:' · 看得见的圣经',close:'关闭',stitle:'分享',sp:'查找人物，例如 路得、希律、马利亚',sb:'查找书卷，例如 路得记、诗篇',sl:'查找地点，例如 伯特利、约旦'},
+zht:{loc:'zh-TW',sub:'用故事與視覺化探索聖經',foot:'透過故事、地圖、人物和時間線探索聖經',brand:'看得見的聖經',kick:'每日故事',today:'今天',yest:'昨天',prev:'前一天',next:'後一天',share:'分享',sharel:'分享這個故事',read:r=>`閱讀${r||'這段經文'} →`,when:'時間',where:'地點',who:'人物',tl:'時間線',tla:'在時間線上檢視這個時代',whoq:'這是誰？',plq:'關於這個地點',openm:'在谷歌地圖中開啟',openp:m=>`在谷歌地圖中開啟${m}`,now:'今天：',q1:' <i>（位置為普遍接受的說法）</i>',q2:' <i>（位置存疑）</i>',arch:'最近 7 天的故事',all:'全部每日故事 →',exp:'探索地圖、人物和時間線 →',wk:['日','一','二','三','四','五','六'],pm:'上個月',nm:'下個月',h1:'每日故事',lead:'點選日期，閱讀當天的故事，以及相關的地圖、人物和時間線。',back:'← 回到今天的故事',home:'首頁',ds:'每日故事',wait:'正在生成長圖……',alt:'故事長圖',fail:'抱歉，圖片生成失敗。',tip:'提示：長按圖片即可儲存，或點分享來下載。',dlg:'故事長圖',lw:'人物',lwh:'時間',lwr:'地點',tit:' · 看得見的聖經',close:'關閉',stitle:'分享',sp:'查詢人物，例如 路得、希律、馬利亞',sb:'查詢書卷，例如 路得記、詩篇',sl:'查詢地點，例如 伯特利、約旦'}};
 const SS=k=>{const x=STR[L]&&STR[L][k];return x!=null?x:STR.en[k]};
 let MODZ=null,SLANG=null;
 function stStatic(){const q=(i,v,a)=>{const e=document.getElementById(i);if(e){if(a)e.setAttribute(a,v);else e.textContent=v}};
  const sub=document.querySelector('nav.top .sub');if(sub)sub.textContent=SS('sub');
  q('nhome',SS('home'));q('nstories',SS('ds'));q('sth1',SS('h1'));q('stlead',SS('lead'));q('stback','',0);const b=document.getElementById('stback');if(b)b.textContent=SS('back');
- const h=document.getElementById('gtype');if(h)h.setAttribute('aria-label',L=='zh'?'搜索范围':'Search in')}
+ const h=document.getElementById('gtype');if(h)h.setAttribute('aria-label',L=='zh'?'搜索范围':L=='zht'?'搜尋範圍':'Search in')}
 let SDS=null,SDI=0,SDT=0,SDK=0;
 const STSTART=Math.floor(Date.UTC(2026,10,28)/864e5);
 const dnum=d=>Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5);
@@ -680,17 +681,17 @@ function setK(k){SDK=Math.max(0,Math.min(maxBack(),k));SDI=idxK(SDK)}
 let MOD=null;
 const gmUrl=i=>{const p=PLI[i];return p&&p.lat!=null?`https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lon}`:''};
 function modNow(i,short){
- const mm=MOD&&MOD[i],mz=L=='zh'&&MODZ&&MODZ[i],m=(L=='en'&&mm)||(mz&&{...mm,...mz}),u=mm&&mm.s?`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mm.s)}`:'';if(!u&&!m)return '';
+ const mm=MOD&&MOD[i],mz=ZHV()&&MODZ&&MODZ[i],m=(L=='en'&&mm)||(mz&&{...mm,...mz}),u=mm&&mm.s?`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mm.s)}`:'';if(!u&&!m)return '';
  const q=m?(m.q==2?SS('q2'):m.q==1?SS('q1'):''):'';
  const lk=u?`<a class="mpop" href="${u}" target="_blank" rel="noopener" title="${SS('openm')}" aria-label="${SS('openm')}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 4 3 6.5V20l6-2.5 6 2.5 6-2.5V4l-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/></svg></a>`:'';
- const sepc=L=='zh'?'，':', ',sepa=L=='zh'?' · ':' · ';
+ const sepc=ZHV()?'，':', ',sepa=' · ';
  if(short)return `<span class="now">${m?`${SS('now')}<b>${esc(m.m)}</b>${sepc}${esc(m.c)}${q}`:''}</span>${lk}`;
  return `<div class="note" style="margin:4px 0">${m?`${SS('now')}<b>${esc(m.m)}</b>${sepc}${esc(m.c)}${sepa}${esc(m.a)}${q}<br>`:''}${lk}</div>`}
 
 const STDAY=()=>{const d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)-Math.floor(Date.UTC(2026,11,4)/864e5)};
-function loadStoryLang(){if(!STL()||SLANG===L)return;const l=L;SLANG=l;const d=l=='zh'?ROOT+'data/zh/':ROOT+'data/';
- Promise.all([l=='zh'?fetch(d+'modern.json').then(r=>r.json()):null,fetch(d+'stories.json').then(r=>r.json())]).then(([z,a])=>{if(L!=l)return;MODZ=z;
-  if(l=='zh'&&Z)a.forEach(s=>{const n=s.zn;if(!n)return;for(const k in n.P)if(!Z.P[k])Z.P[k]=[n.P[k],[n.P[k]]];for(const k in n.L)if(!Z.L[k])Z.L[k]=[n.L[k],[n.L[k]]]});
+function loadStoryLang(){if(!STL()||SLANG===L)return;const l=L;SLANG=l;const zl=l=='zh'||l=='zht',d=l=='zh'?ROOT+'data/zh/':l=='zht'?ROOT+'data/zht/':ROOT+'data/';
+ Promise.all([zl?fetch(d+'modern.json').then(r=>r.json()):null,fetch(d+'stories.json').then(r=>r.json())]).then(([z,a])=>{if(L!=l)return;MODZ=z;
+  if(zl&&Z)a.forEach(s=>{const n=s.zn;if(!n)return;for(const k in n.P)if(!Z.P[k])Z.P[k]=[n.P[k],[n.P[k]]];for(const k in n.L)if(!Z.L[k])Z.L[k]=[n.L[k],[n.L[k]]]});
   SDS=a;SDT=((STDAY()%a.length)+a.length)%a.length;setK(SDK);storyDraw();if(PSEL!=null&&PLI[PSEL])selectPlace(PSEL,false)}).catch(()=>{SLANG=null;document.documentElement.classList.remove('home')})}
 function storyInit(){fetch(ROOT+'data/modern.json').then(r=>r.json()).then(m=>{MOD=m;if(SDS)storyDraw();if(PSEL!=null&&PLI[PSEL])selectPlace(PSEL,false)}).catch(()=>{});loadStoryLang()}
 const stPid=(s,k)=>s.pi&&s.pi[k]!=null?s.pi[k]:PE.findIndex(p=>p.n==s.people[k]);
@@ -703,7 +704,7 @@ function stMap(s){
  const cx=(x0+x1)/2,cy=(y0+y1)/2,u=w/320,r=4.6*u,vb0=cx-w/2,vb=[cx-w/2,cy-h/2,w,h].map(n=>+n.toFixed(2)).join(' ');
  const rp=(s.route||[]).map(n=>PLI[nm[n]]).filter(Boolean);
  const line=rp.length>1?`<polyline points="${rp.map(p=>p.x+','+p.y).join(' ')}" fill="none" stroke="var(--red)" stroke-width="${(1.8*u).toFixed(2)}" stroke-dasharray="${(5*u).toFixed(2)} ${(3.5*u).toFixed(2)}" stroke-linejoin="round" stroke-linecap="round" opacity=".85"/>`:'';
- const fs=11*u,box=[],nm2=p=>L=='zh'?((s.al&&s.al['l'+p.i]&&s.al['l'+p.i][0])||ln(p.i).replace(/（.*）/,'')):ln(p.i).replace(/\s*\(.*\)/,'');
+ const fs=11*u,box=[],nm2=p=>ZHV()?((s.al&&s.al['l'+p.i]&&s.al['l'+p.i][0])||ln(p.i).replace(/（.*）/,'')):ln(p.i).replace(/\s*\(.*\)/,'');
  const hit=(A,B)=>A[0]<B[2]&&A[2]>B[0]&&A[1]<B[3]&&A[3]>B[1];
  pts.forEach(p=>box.push([p.x-r,p.y-r,p.x+r,p.y+r]));
  const mk=pts.map(p=>{const t=nm2(p),tw=t.length*fs*.58,g=r+2.5*u;
@@ -720,7 +721,7 @@ function stTl(y){
  return `<svg viewBox="0 0 ${W} 30" role="img" aria-label="${esc(yr(y))}">${segs}<path d="M${(x-5).toFixed(1)} 1h10l-5 10z" fill="var(--red)"/><rect x="${(x-1).toFixed(1)}" y="11" width="2" height="16" fill="var(--red)"/></svg>`}
 
 function mapHref(i){const mm=MOD&&MOD[i];return mm&&mm.s?`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mm.s)}`:''}
-function stItems(s){const re=x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),txt=String(s.text),items=new Map(),zz=L=='zh';
+function stItems(s){const re=x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),txt=String(s.text),items=new Map(),zz=ZHV();
  const bd=zz?'':'\\b';
  const add=(name,type,id,al)=>{if(id==null||id<0)return;
   if(zz){const base=name.replace(/（.*?）/g,'').trim(),c=[base,...((al&&al[type+id])||[])];c.forEach(k=>{if(k&&txt.includes(k)&&!items.has(k))items.set(k,{type,id})});return}
@@ -742,9 +743,9 @@ async function shareDraw(){const s=SDS[SDI],W=1080,CX=40,CW=W-80,PX=56,IW=CW-2*P
  try{await Promise.all([document.fonts.load('700 54px "Cormorant Garamond"'),document.fonts.load('600 64px "Cormorant Garamond"'),document.fonts.load('400 34px "Work Sans"'),document.fonts.load('600 26px "Work Sans"')])}catch(e){}
  const ld=svg=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)});
  const cvr={},cvar=n=>cvr[n]||(cvr[n]=(()=>{const e=document.createElement('span');e.style.cssText='color-scheme:light;color:var('+n+')';document.body.appendChild(e);const c=getComputedStyle(e).color;e.remove();return c})());
- const exp=(svg,w,h)=>{if(!svg)return '';const ink=cvar('--ink'),land=cvar('--land');return svg.replace(/var\((--[a-z0-9-]+)\)/g,(m,n)=>cvar(n)).replace('<svg ',`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" `).replace(/<text /g,`<text fill="${ink}" stroke="${land}" paint-order="stroke" font-weight="600" font-family="Work Sans,PingFang SC,Noto Sans SC,Microsoft YaHei,Arial,Helvetica,sans-serif" `)};
+ const exp=(svg,w,h)=>{if(!svg)return '';const ink=cvar('--ink'),land=cvar('--land');return svg.replace(/var\((--[a-z0-9-]+)\)/g,(m,n)=>cvar(n)).replace('<svg ',`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" `).replace(/<text /g,`<text fill="${ink}" stroke="${land}" paint-order="stroke" font-weight="600" font-family="Work Sans,PingFang SC,PingFang TC,Noto Sans SC,Noto Sans TC,Microsoft YaHei,Microsoft JhengHei,Arial,Helvetica,sans-serif" `)};
  const [img,tlImg,mapImg]=await Promise.all([ld((s.scene||'').replace('<svg ','<svg width="640" height="300" ')),ld(exp(stTl(s.year),960,90)),ld(exp(stMap(s),960,630))]);
- const CJ=L=='zh',SERIF=CJ?'"Cormorant Garamond","Noto Serif SC","Songti SC","STSong",Georgia,serif':'"Cormorant Garamond",Georgia,serif',SANS=CJ?'"Work Sans","PingFang SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif':'"Work Sans",system-ui,sans-serif';
+ const CJ=ZHV(),SERIF=CJ?'"Cormorant Garamond","Noto Serif SC","Noto Serif TC","Songti SC","Songti TC","STSong",Georgia,serif':'"Cormorant Garamond",Georgia,serif',SANS=CJ?'"Work Sans","PingFang SC","PingFang TC","Noto Sans SC","Noto Sans TC","Microsoft YaHei","Microsoft JhengHei",system-ui,sans-serif':'"Work Sans",system-ui,sans-serif';
  const CJK='\\u2e80-\\u9fff\\uff00-\\uffef\\u3000-\\u303f',NOLEAD=/^[，。、；：！？）”’》」』,.;:!?)\]]$/;
  const wrap=(c,txt,mw)=>{const w=txt.match(new RegExp('['+CJK+']|[^\\s'+CJK+']+|\\s+','g'))||[],L=[];let cur='';for(const x of w){const n=cur+x;if(cur.trim()&&c.measureText(n).width>mw&&!NOLEAD.test(x)){L.push(cur.trim());cur=/^\s+$/.test(x)?'':x}else cur=n}if(cur.trim())L.push(cur.trim());return L};
  const wrapRuns=(c,segs,mw)=>{const toks=[];let cur=null;const flush=()=>{if(cur){toks.push(cur);cur=null}};
