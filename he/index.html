@@ -443,7 +443,7 @@ footer{background:var(--lapis);color:#d3d9ea;font-size:14px}footer a{color:var(-
 <div id="gsearch" hidden><div class="gsrow"><select id="gtype" aria-label="Search in"><option value="person">Person</option><option value="book">Book</option><option value="place">Place</option></select><input type="search" id="gq" aria-label="Search" autocomplete="off" placeholder="Find anyone, e.g. Ruth, Herod, Mary"><button type="button" id="ggo" class="sgo" aria-label="Search"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div><div class="sugg" id="gsug"></div></div>
 <div class="menu" id="menu" hidden><a href="#home" id="nhome">Home</a><a href="#stories" id="nstories">Daily stories</a><a href="#books" data-i="n1">Books</a><a href="#selread" data-i="n2">Read</a><a href="#people" data-i="n3">People</a><a href="#timeline" data-i="n4">Timeline</a><a href="#map" data-i="n5">Map</a><a href="#patterns" data-i="n6">Patterns</a><a href="#about" data-i="n7">About</a><div class="mlang"><label for="lang">Language</label><select class="lang" id="lang" aria-label="Language"><option value="en">English</option><option value="zh">简体中文</option><option value="zht">繁體中文</option><option value="fr">Français</option><option value="es">Español</option><option value="de">Deutsch</option><option value="pt">Português</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="it">Italiano</option><option value="el">Ελληνικά</option><option value="tr">Türkçe</option><option value="he">עברית</option><option value="ar">العربية</option><option value="sw">Kiswahili</option></select></div></div>
 
-<section id="stories" class="band hero"><div class="wrap"><h1>Daily stories</h1><p class="lead">Tap a date to read that day's story, with its map, people and timeline.</p><div id="stlist"></div><p class="stlink"><button type="button" class="btn" data-sl="home">← Back to today's story</button></p></div></section>
+<section id="stories" class="band hero"><div class="wrap"><h1 id="sth1">Daily stories</h1><p class="lead" id="stlead">Tap a date to read that day's story, with its map, people and timeline.</p><div id="stlist"></div><p class="stlink"><button type="button" class="btn" id="stback" data-sl="home">← Back to today's story</button></p></div></section>
 <section id="books" class="band hero"><div class="wrap">
 <h1 data-i="h1">The Bible as a library you can see</h1>
 <p class="lead" data-i="lead">66 books, 1,189 chapters, 31,102 verses, about 3,000 named people and 1,200 mapped places. Each bar below is one book, drawn to its true length. Tap one to start.</p>
@@ -661,7 +661,16 @@ Promise.all(files.map(f=>fetch(`${ROOT}data/${f}.json`).then(r=>{if(!r.ok)throw 
 const EN={};
 const SRCS=[["English", "King James Version (1769)"], ["简体中文", "和合本（1919），转为简体"], ["繁體中文", "和合本（1919）"], ["Français", "Bible Perret-Gentil et Rilliet (XIXᵉ siècle)"], ["Español", "Reina-Valera 1909"], ["Deutsch", "Elberfelder Bibel (1905, unrevidiert)"], ["Português", "Bíblia Livre — CC BY 3.0 BR"], ["Русский", "Синодальный перевод"], ["日本語", "口語訳（1955）・一部の節は電網聖書と文語訳で補完"], ["한국어", "개역성경"], ["Italiano", "Riveduta (1927)"], ["Ελληνικά", "Μετάφραση Νεόφυτου Βάμβα (1850)"], ["Türkçe", "Yorumsuz Türkçe Çeviri (YTC) — © 2023–2024 İsmail Serinken ve eBible.org, CC BY-ND 4.0"], ["עברית", "תנ״ך עברי מודרני וברית חדשה (eBible.org, נחלת הכלל)"], ["العربية", "ترجمة فاندايك (1865)"], ["Kiswahili", "Neno: Bibilia Takatifu — © 1984, 1989, 2009, 2015 Biblica, Inc., CC BY-SA 4.0"]];
 
-/* ---- Story of the day (English only for now) ---- */
+/* ---- Story of the day (English and Simplified Chinese) ---- */
+const STL=()=>L=='en'||L=='zh';
+const STR={en:{loc:'en-US',sub:'Explore the Bible via stories & visualization',foot:'Explore the Bible through stories, maps, people and timelines',brand:'The Visible Bible',kick:'Story of the day',today:'Today',yest:'Yesterday',prev:'Previous day',next:'Next day',share:'Share',sharel:'Share this story',read:r=>`Read ${r||'the passage'} →`,when:'When',where:'Where',who:'Who',tl:'timeline',tla:'Show this era on the timeline',whoq:'Who was this?',plq:'About this place',openm:'Open in Google Maps',openp:m=>`Open ${m} in Google Maps`,now:'Today: ',q1:' <i>(site widely accepted)</i>',q2:' <i>(site uncertain)</i>',arch:'Stories from the past 7 days',all:'All daily stories →',exp:'Explore the maps, people and timeline →',wk:['S','M','T','W','T','F','S'],pm:'Previous month',nm:'Next month',h1:'Daily stories',lead:"Tap a date to read that day's story, with its map, people and timeline.",back:"← Back to today's story",home:'Home',ds:'Daily stories',wait:'Preparing the infographic…',alt:'Infographic of the story',fail:'Sorry, the picture could not be made.',tip:'Tip: press and hold the picture to save it, or use Share to download it.',dlg:'Story infographic',lw:'WHO',lwh:'WHEN',lwr:'WHERE',tit:' · The Visible Bible',close:'Close',stitle:'Share',sp:'Find anyone, e.g. Ruth, Herod, Mary',sb:'Find a book, e.g. Ruth, Psalms',sl:'Find a place, e.g. Bethel, Jordan'},
+zh:{loc:'zh-CN',sub:'用故事与可视化探索圣经',foot:'通过故事、地图、人物和时间线探索圣经',brand:'看得见的圣经',kick:'每日故事',today:'今天',yest:'昨天',prev:'前一天',next:'后一天',share:'分享',sharel:'分享这个故事',read:r=>`阅读${r||'这段经文'} →`,when:'时间',where:'地点',who:'人物',tl:'时间线',tla:'在时间线上查看这个时代',whoq:'这是谁？',plq:'关于这个地点',openm:'在谷歌地图中打开',openp:m=>`在谷歌地图中打开${m}`,now:'今天：',q1:' <i>（位置为普遍接受的说法）</i>',q2:' <i>（位置存疑）</i>',arch:'最近 7 天的故事',all:'全部每日故事 →',exp:'探索地图、人物和时间线 →',wk:['日','一','二','三','四','五','六'],pm:'上个月',nm:'下个月',h1:'每日故事',lead:'点选日期，阅读当天的故事，以及相关的地图、人物和时间线。',back:'← 回到今天的故事',home:'首页',ds:'每日故事',wait:'正在生成长图……',alt:'故事长图',fail:'抱歉，图片生成失败。',tip:'提示：长按图片即可保存，或点分享来下载。',dlg:'故事长图',lw:'人物',lwh:'时间',lwr:'地点',tit:' · 看得见的圣经',close:'关闭',stitle:'分享',sp:'查找人物，例如 路得、希律、马利亚',sb:'查找书卷，例如 路得记、诗篇',sl:'查找地点，例如 伯特利、约旦'}};
+const SS=k=>{const x=STR[L]&&STR[L][k];return x!=null?x:STR.en[k]};
+let MODZ=null,SLANG=null;
+function stStatic(){const q=(i,v,a)=>{const e=document.getElementById(i);if(e){if(a)e.setAttribute(a,v);else e.textContent=v}};
+ const sub=document.querySelector('nav.top .sub');if(sub)sub.textContent=SS('sub');
+ q('nhome',SS('home'));q('nstories',SS('ds'));q('sth1',SS('h1'));q('stlead',SS('lead'));q('stback','',0);const b=document.getElementById('stback');if(b)b.textContent=SS('back');
+ const h=document.getElementById('gtype');if(h)h.setAttribute('aria-label',L=='zh'?'搜索范围':'Search in')}
 let SDS=null,SDI=0,SDT=0,SDK=0;
 const STSTART=Math.floor(Date.UTC(2026,10,28)/864e5);
 const dnum=d=>Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5);
@@ -671,14 +680,19 @@ function setK(k){SDK=Math.max(0,Math.min(maxBack(),k));SDI=idxK(SDK)}
 let MOD=null;
 const gmUrl=i=>{const p=PLI[i];return p&&p.lat!=null?`https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lon}`:''};
 function modNow(i,short){
- const mm=MOD&&MOD[i],m=L=='en'&&mm,u=mm&&mm.s?`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mm.s)}`:'';if(!u&&!m)return '';
- const q=m?(m.q==2?' <i>(site uncertain)</i>':m.q==1?' <i>(site widely accepted)</i>':''):'';
- const lk=u?`<a class="mpop" href="${u}" target="_blank" rel="noopener" title="${L=='en'?'Open in Google Maps':'Map'}" aria-label="${L=='en'?'Open in Google Maps':'Map'}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 4 3 6.5V20l6-2.5 6 2.5 6-2.5V4l-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/></svg></a>`:'';
- if(short)return `<span class="now">${m?`Today: <b>${esc(m.m)}</b>, ${esc(m.c)}${q}`:''}</span>${lk}`;
- return `<div class="note" style="margin:4px 0">${m?`Today: <b>${esc(m.m)}</b>, ${esc(m.c)} · ${esc(m.a)}${q}<br>`:''}${lk}</div>`}
+ const mm=MOD&&MOD[i],mz=L=='zh'&&MODZ&&MODZ[i],m=(L=='en'&&mm)||(mz&&{...mm,...mz}),u=mm&&mm.s?`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mm.s)}`:'';if(!u&&!m)return '';
+ const q=m?(m.q==2?SS('q2'):m.q==1?SS('q1'):''):'';
+ const lk=u?`<a class="mpop" href="${u}" target="_blank" rel="noopener" title="${SS('openm')}" aria-label="${SS('openm')}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 4 3 6.5V20l6-2.5 6 2.5 6-2.5V4l-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/></svg></a>`:'';
+ const sepc=L=='zh'?'，':', ',sepa=L=='zh'?' · ':' · ';
+ if(short)return `<span class="now">${m?`${SS('now')}<b>${esc(m.m)}</b>${sepc}${esc(m.c)}${q}`:''}</span>${lk}`;
+ return `<div class="note" style="margin:4px 0">${m?`${SS('now')}<b>${esc(m.m)}</b>${sepc}${esc(m.c)}${sepa}${esc(m.a)}${q}<br>`:''}${lk}</div>`}
 
 const STDAY=()=>{const d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)-Math.floor(Date.UTC(2026,11,4)/864e5)};
-function storyInit(){fetch(ROOT+'data/modern.json').then(r=>r.json()).then(m=>{MOD=m;if(SDS)storyDraw();if(PSEL!=null&&PLI[PSEL])selectPlace(PSEL,false)}).catch(()=>{});fetch(ROOT+'data/stories.json').then(r=>r.json()).then(a=>{SDS=a;SDT=((STDAY()%a.length)+a.length)%a.length;setK(0);storyDraw()}).catch(()=>{document.documentElement.classList.remove('home')})}
+function loadStoryLang(){if(!STL()||SLANG===L)return;const l=L;SLANG=l;const d=l=='zh'?ROOT+'data/zh/':ROOT+'data/';
+ Promise.all([l=='zh'?fetch(d+'modern.json').then(r=>r.json()):null,fetch(d+'stories.json').then(r=>r.json())]).then(([z,a])=>{if(L!=l)return;MODZ=z;
+  if(l=='zh'&&Z)a.forEach(s=>{const n=s.zn;if(!n)return;for(const k in n.P)if(!Z.P[k])Z.P[k]=[n.P[k],[n.P[k]]];for(const k in n.L)if(!Z.L[k])Z.L[k]=[n.L[k],[n.L[k]]]});
+  SDS=a;SDT=((STDAY()%a.length)+a.length)%a.length;setK(SDK);storyDraw();if(PSEL!=null&&PLI[PSEL])selectPlace(PSEL,false)}).catch(()=>{SLANG=null;document.documentElement.classList.remove('home')})}
+function storyInit(){fetch(ROOT+'data/modern.json').then(r=>r.json()).then(m=>{MOD=m;if(SDS)storyDraw();if(PSEL!=null&&PLI[PSEL])selectPlace(PSEL,false)}).catch(()=>{});loadStoryLang()}
 const stPid=(s,k)=>s.pi&&s.pi[k]!=null?s.pi[k]:PE.findIndex(p=>p.n==s.people[k]);
 const stLid=(s,k)=>s.li&&s.li[k]!=null?s.li[k]:(PL.find(p=>p.n==s.places[k])||{}).i;
 function stMap(s){
@@ -689,7 +703,7 @@ function stMap(s){
  const cx=(x0+x1)/2,cy=(y0+y1)/2,u=w/320,r=4.6*u,vb0=cx-w/2,vb=[cx-w/2,cy-h/2,w,h].map(n=>+n.toFixed(2)).join(' ');
  const rp=(s.route||[]).map(n=>PLI[nm[n]]).filter(Boolean);
  const line=rp.length>1?`<polyline points="${rp.map(p=>p.x+','+p.y).join(' ')}" fill="none" stroke="var(--red)" stroke-width="${(1.8*u).toFixed(2)}" stroke-dasharray="${(5*u).toFixed(2)} ${(3.5*u).toFixed(2)}" stroke-linejoin="round" stroke-linecap="round" opacity=".85"/>`:'';
- const fs=11*u,box=[],nm2=p=>ln(p.i).replace(/\s*\(.*\)/,'');
+ const fs=11*u,box=[],nm2=p=>L=='zh'?((s.al&&s.al['l'+p.i]&&s.al['l'+p.i][0])||ln(p.i).replace(/（.*）/,'')):ln(p.i).replace(/\s*\(.*\)/,'');
  const hit=(A,B)=>A[0]<B[2]&&A[2]>B[0]&&A[1]<B[3]&&A[3]>B[1];
  pts.forEach(p=>box.push([p.x-r,p.y-r,p.x+r,p.y+r]));
  const mk=pts.map(p=>{const t=nm2(p),tw=t.length*fs*.58,g=r+2.5*u;
@@ -706,18 +720,21 @@ function stTl(y){
  return `<svg viewBox="0 0 ${W} 30" role="img" aria-label="${esc(yr(y))}">${segs}<path d="M${(x-5).toFixed(1)} 1h10l-5 10z" fill="var(--red)"/><rect x="${(x-1).toFixed(1)}" y="11" width="2" height="16" fill="var(--red)"/></svg>`}
 
 function mapHref(i){const mm=MOD&&MOD[i];return mm&&mm.s?`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mm.s)}`:''}
-function stItems(s){const re=x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),txt=String(s.text),items=new Map();
- const add=(name,type,id)=>{if(id==null||id<0)return;const b=name.replace(/\s*\(.*?\)/g,'').trim();let w=[b];if(!new RegExp('\\b'+re(b)+'\\b').test(txt)){const f=b.split(/\s+/)[0];if(f!=b&&f.length>1)w=[f]}w.forEach(k=>{if(new RegExp('\\b'+re(k)+'\\b').test(txt)&&!items.has(k))items.set(k,{type,id})})};
- s.people.forEach((n,j)=>add(n,'p',stPid(s,j)));s.places.forEach((n,j)=>add(n,'l',stLid(s,j)));
+function stItems(s){const re=x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),txt=String(s.text),items=new Map(),zz=L=='zh';
+ const bd=zz?'':'\\b';
+ const add=(name,type,id,al)=>{if(id==null||id<0)return;
+  if(zz){const base=name.replace(/（.*?）/g,'').trim(),c=[base,...((al&&al[type+id])||[])];c.forEach(k=>{if(k&&txt.includes(k)&&!items.has(k))items.set(k,{type,id})});return}
+  const b=name.replace(/\s*\(.*?\)/g,'').trim();let w=[b];if(!new RegExp('\\b'+re(b)+'\\b').test(txt)){const f=b.split(/\s+/)[0];if(f!=b&&f.length>1)w=[f]}w.forEach(k=>{if(new RegExp('\\b'+re(k)+'\\b').test(txt)&&!items.has(k))items.set(k,{type,id})})};
+ s.people.forEach((n,j)=>{const i=stPid(s,j);add(zz&&i>=0?pn(i):n,'p',i,s.al)});s.places.forEach((n,j)=>{const i=stLid(s,j);add(zz&&i!=null?ln(i):n,'l',i,s.al)});
  const ws=[...items.keys()].sort((a,b)=>b.length-a.length);if(!ws.length)return null;
- return {items,R:new RegExp('\\b('+ws.map(re).join('|')+')\\b','g')}}
+ return {items,R:new RegExp(bd+'('+ws.map(re).join('|')+')'+bd,'g')}}
 function stLinker(s){const x=stItems(s);if(!x)return p=>esc(p);const {items,R}=x;
  return p=>esc(p).replace(R,m=>{const it=items.get(m);if(!it)return m;
-  if(it.type=='p')return `<span class="stl sp" role="button" tabindex="0" data-p="${it.id}" title="Who was this?">${m}</span>`;
+  if(it.type=='p')return `<span class="stl sp" role="button" tabindex="0" data-p="${it.id}" title="${SS('whoq')}">${m}</span>`;
   const hasMap=MOD&&MOD[it.id]&&MOD[it.id].s;
-  return hasMap?`<a class="stl sm" href="${mapHref(it.id)}" target="_blank" rel="noopener" data-mi="${it.id}" title="Open ${m} in Google Maps">${m}</a>`:`<span class="stl sm" role="button" tabindex="0" data-l="${it.id}" title="About this place">${m}</span>`})}
+  return hasMap?`<a class="stl sm" href="${mapHref(it.id)}" target="_blank" rel="noopener" data-mi="${it.id}" title="${SS('openp')(m)}">${m}</a>`:`<span class="stl sm" role="button" tabindex="0" data-l="${it.id}" title="${SS('plq')}">${m}</span>`})}
 function stSegs(s,p){const x=stItems(s);if(!x)return[{t:p}];const out=[];let last=0,m;x.R.lastIndex=0;while((m=x.R.exec(p))){if(m.index>last)out.push({t:p.slice(last,m.index)});const it=x.items.get(m[0]);out.push({t:m[0],ty:it?it.type:null});last=m.index+m[0].length}if(last<p.length)out.push({t:p.slice(last)});return out}
-function stDate(k){const d=new Date();d.setDate(d.getDate()-k);const y=d.getFullYear()!=new Date().getFullYear();return d.toLocaleDateString('en-US',y?{weekday:'short',month:'short',day:'numeric',year:'numeric'}:{weekday:'short',month:'short',day:'numeric'})}
+function stDate(k){const d=new Date();d.setDate(d.getDate()-k);const y=d.getFullYear()!=new Date().getFullYear();return d.toLocaleDateString(SS('loc'),y?{weekday:'short',month:'short',day:'numeric',year:'numeric'}:{weekday:'short',month:'short',day:'numeric'})}
 
 const QRM=['1111111000100011001111111','1000001001010101001000001','1011101000110000101011101','1011101000110010001011101','1011101001000011101011101','1000001010110101001000001','1111111010101010101111111','0000000001011000100000000','1001011011001110110100000','1100010000101100111000001','0010001011100100100100011','0100110011011101110010000','0100001000011110111101011','0010100101011100001101101','1000001101101110111110101','0100110011001101101010010','1101001110011001111111100','0000000010100011100011001','1111111001001101101011011','1000001010110010100011110','1011101000111110111111010','1011101010110111100111100','1011101000000010000110101','1000001000011111101001000','1111111010101101111100011'];
 let SHC=null;
@@ -725,25 +742,26 @@ async function shareDraw(){const s=SDS[SDI],W=1080,CX=40,CW=W-80,PX=56,IW=CW-2*P
  try{await Promise.all([document.fonts.load('700 54px "Cormorant Garamond"'),document.fonts.load('600 64px "Cormorant Garamond"'),document.fonts.load('400 34px "Work Sans"'),document.fonts.load('600 26px "Work Sans"')])}catch(e){}
  const ld=svg=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)});
  const cvr={},cvar=n=>cvr[n]||(cvr[n]=(()=>{const e=document.createElement('span');e.style.cssText='color-scheme:light;color:var('+n+')';document.body.appendChild(e);const c=getComputedStyle(e).color;e.remove();return c})());
- const exp=(svg,w,h)=>{if(!svg)return '';const ink=cvar('--ink'),land=cvar('--land');return svg.replace(/var\((--[a-z0-9-]+)\)/g,(m,n)=>cvar(n)).replace('<svg ',`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" `).replace(/<text /g,`<text fill="${ink}" stroke="${land}" paint-order="stroke" font-weight="600" font-family="Work Sans,Arial,Helvetica,sans-serif" `)};
+ const exp=(svg,w,h)=>{if(!svg)return '';const ink=cvar('--ink'),land=cvar('--land');return svg.replace(/var\((--[a-z0-9-]+)\)/g,(m,n)=>cvar(n)).replace('<svg ',`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" `).replace(/<text /g,`<text fill="${ink}" stroke="${land}" paint-order="stroke" font-weight="600" font-family="Work Sans,PingFang SC,Noto Sans SC,Microsoft YaHei,Arial,Helvetica,sans-serif" `)};
  const [img,tlImg,mapImg]=await Promise.all([ld((s.scene||'').replace('<svg ','<svg width="640" height="300" ')),ld(exp(stTl(s.year),960,90)),ld(exp(stMap(s),960,630))]);
- const SERIF='"Cormorant Garamond",Georgia,serif',SANS='"Work Sans",system-ui,sans-serif';
- const wrap=(c,txt,mw)=>{const w=txt.split(/\s+/),L=[];let cur='';for(const x of w){const n=cur?cur+' '+x:x;if(cur&&c.measureText(n).width>mw){L.push(cur);cur=x}else cur=n}if(cur)L.push(cur);return L};
+ const CJ=L=='zh',SERIF=CJ?'"Cormorant Garamond","Noto Serif SC","Songti SC","STSong",Georgia,serif':'"Cormorant Garamond",Georgia,serif',SANS=CJ?'"Work Sans","PingFang SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif':'"Work Sans",system-ui,sans-serif';
+ const CJK='\\u2e80-\\u9fff\\uff00-\\uffef\\u3000-\\u303f',NOLEAD=/^[，。、；：！？）”’》」』,.;:!?)\]]$/;
+ const wrap=(c,txt,mw)=>{const w=txt.match(new RegExp('['+CJK+']|[^\\s'+CJK+']+|\\s+','g'))||[],L=[];let cur='';for(const x of w){const n=cur+x;if(cur.trim()&&c.measureText(n).width>mw&&!NOLEAD.test(x)){L.push(cur.trim());cur=/^\s+$/.test(x)?'':x}else cur=n}if(cur.trim())L.push(cur.trim());return L};
  const wrapRuns=(c,segs,mw)=>{const toks=[];let cur=null;const flush=()=>{if(cur){toks.push(cur);cur=null}};
-  segs.forEach(sg=>sg.t.split(/(\s+)/).forEach(part=>{if(part==='')return;if(/^\s+$/.test(part)){flush();toks.push({sp:1,runs:[{t:' ',ty:sg.ty}]})}else{(cur=cur||{runs:[]}).runs.push({t:part,ty:sg.ty})}}));flush();
+  segs.forEach(sg=>sg.t.split(/(\s+)/).forEach(part=>{if(part==='')return;if(/^\s+$/.test(part)){flush();toks.push({sp:1,runs:[{t:' ',ty:sg.ty}]})}else part.split(new RegExp('(['+CJK+'])')).forEach(q=>{if(q==='')return;if(new RegExp('^['+CJK+']$').test(q)){flush();toks.push({runs:[{t:q,ty:sg.ty}]})}else{(cur=cur||{runs:[]}).runs.push({t:q,ty:sg.ty})}})}));flush();
   const wd=k=>k.runs.reduce((a,r)=>a+c.measureText(r.t).width,0);const lines=[];let L=[],lw=0;
-  for(const k of toks){const w=wd(k);if(k.sp){if(L.length){L.push(k);lw+=w}continue}if(L.length&&lw+w>mw){while(L.length&&L[L.length-1].sp)L.pop();lines.push(L);L=[];lw=0}L.push(k);lw+=w}
+  for(const k of toks){const w=wd(k);if(k.sp){if(L.length){L.push(k);lw+=w}continue}if(L.length&&lw+w>mw&&!NOLEAD.test(k.runs[0].t)){while(L.length&&L[L.length-1].sp)L.pop();lines.push(L);L=[];lw=0}L.push(k);lw+=w}
   if(L.length){while(L.length&&L[L.length-1].sp)L.pop();lines.push(L)}return lines};
  const rr=(c,x,y,w,h,r)=>{c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()};
  const draw=(c,dry)=>{let y=0;
   if(!dry){c.fillStyle='#17295c';c.fillRect(0,0,W,c.canvas.height)}
-  c.textAlign='center';c.fillStyle='#c99a2e';c.font='700 56px '+SERIF;c.fillText('The Visible Bible',W/2,82);
-  c.fillStyle='#c3cbe6';c.font='400 26px '+SANS;c.fillText('Explore the Bible via stories & visualization',W/2,122);
+  c.textAlign='center';c.fillStyle='#c99a2e';c.font='700 56px '+SERIF;c.fillText(SS('brand'),W/2,82);
+  c.fillStyle='#c3cbe6';c.font='400 26px '+SANS;c.fillText(SS('sub'),W/2,122);
   const top=156;y=top+PX;
   const cardTop=top;
   const items=[];
   c.textAlign='left';
-  c.font='600 25px '+SANS;const kick=(SDK==0?'Story of the day · ':'')+stDate(SDK);y+=24;
+  c.font='600 25px '+SANS;const kick=(SDK==0?SS('kick')+' · ':'')+stDate(SDK);y+=24;
   const kY=y;y+=26;
   c.font='600 66px '+SERIF;const tl=wrap(c,s.title,IW);const tY=y+52;y+=52+(tl.length-1)*70+16;
   c.font='400 28px '+SANS;const meta=[s.refLabel,s.when].filter(Boolean).join(' · '),ml=wrap(c,meta,IW);const mY=y+30;y+=ml.length*38+18;
@@ -767,50 +785,49 @@ async function shareDraw(){const s=SDS[SDI],W=1080,CX=40,CW=W-80,PX=56,IW=CW-2*P
   if(img){c.save();rr(c,x0,sY,IW,sh,20);c.clip();c.drawImage(img,x0,sY,IW,sh);c.restore()}
   c.fillStyle='#1c2333';c.font='400 33px '+SANS;let by=bY;pl.forEach(lines=>{lines.forEach(L=>{let x=x0;L.forEach(k=>k.runs.forEach(r=>{const w=c.measureText(r.t).width;c.fillStyle='#1c2333';c.fillText(r.t,x,by);if(r.ty){c.fillStyle=r.ty=='p'?'#4f7fd1':'#d1503c';c.fillRect(x,by+9,w,3)}x+=w}));by+=52});by+=22});
   const lab=(txt,yy)=>{c.fillStyle='#5b6475';c.font='600 24px '+SANS;try{c.letterSpacing='2px'}catch(e){}c.fillText(txt,x0,yy);try{c.letterSpacing='0px'}catch(e){}};
-  lab('WHO',woLY);c.fillStyle='#1c2333';c.font='600 31px '+SANS;wol.forEach((l,i)=>c.fillText(l,x0,woY+i*40));
-  lab('WHEN',whY);c.fillStyle='#1c2333';c.font='600 31px '+SANS;wl.forEach((l,i)=>c.fillText(l,x0,wtY+i*40));
+  lab(SS('lw'),woLY);c.fillStyle='#1c2333';c.font='600 31px '+SANS;wol.forEach((l,i)=>c.fillText(l,x0,woY+i*40));
+  lab(SS('lwh'),whY);c.fillStyle='#1c2333';c.font='600 31px '+SANS;wl.forEach((l,i)=>c.fillText(l,x0,wtY+i*40));
   if(tlImg)c.drawImage(tlImg,x0,tY2,IW,tlH);
   {c.font='500 28px '+SANS;const et=en(k0),pw=c.measureText(et).width+30+44+10;c.strokeStyle='#d9d2c0';c.lineWidth=2;rr(c,x0,pillY,pw,58,29);c.stroke();c.fillStyle=getComputedStyle(document.documentElement).getPropertyValue('--e'+k0).trim()||'#c63b22';c.beginPath();c.arc(x0+30,pillY+29,10,0,7);c.fill();c.fillStyle='#1c2333';c.fillText(et,x0+52,pillY+39)}
-  lab('WHERE',wh2Y);c.fillStyle='#1c2333';c.font='400 31px '+SANS;ql.forEach((l,i)=>c.fillText(l,x0,wwY+i*40));
+  lab(SS('lwr'),wh2Y);c.fillStyle='#1c2333';c.font='400 31px '+SANS;ql.forEach((l,i)=>c.fillText(l,x0,wwY+i*40));
   if(mapImg){c.save();rr(c,x0,mpY,IW,mH,20);c.clip();c.drawImage(mapImg,x0,mpY,IW,mH);c.restore();c.strokeStyle='#d9d2c0';c.lineWidth=2;rr(c,x0,mpY,IW,mH,20);c.stroke()}
   c.fillStyle='#5b6475';c.font='italic 400 25px '+SANS;nl.forEach((l,i)=>c.fillText(l,x0,nY+i*36));
   c.fillStyle='#d9d2c0';c.fillRect(x0,dY,IW,2);
   c.fillStyle='#fff';rr(c,x0,fY,QW,QW,16);c.fill();c.strokeStyle='#d9d2c0';c.lineWidth=2;c.stroke();
   c.fillStyle='#000';QRM.forEach((r,j)=>{for(let i=0;i<r.length;i++)if(r[i]=='1')c.fillRect(x0+(i+4)*QS,fY+(j+4)*QS,QS,QS)});
   const tx=x0+QW+36,tw=IW-QW-36;
-  c.fillStyle='#1c2333';c.font='600 36px '+SERIF;const el=wrap(c,'Explore the Bible through stories, maps, people and timelines',tw);el.forEach((l,i)=>c.fillText(l,tx,fY+54+i*42));
+  c.fillStyle='#1c2333';c.font='600 '+(CJ?31:36)+'px '+SERIF;const el=wrap(c,SS('foot'),tw);el.forEach((l,i)=>c.fillText(l,tx,fY+54+i*42));
   c.fillStyle='#9a6f12';c.font='700 50px '+SERIF;c.fillText('VisibleBible.org',tx,fY+QW-34);
   return y+40};
  const probe=document.createElement('canvas').getContext('2d');const H=draw(probe,true);
  const cv=document.createElement('canvas');cv.width=W;cv.height=H;draw(cv.getContext('2d'),false);return cv}
 function shareBlobName(){return 'visible-bible-'+(SDS[SDI].id||'story')+'.png'}
 function shareOpen(){let m=document.getElementById('shm');
- if(!m){m=document.createElement('div');m.id='shm';m.hidden=true;m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-label','Story infographic');
+ if(!m){m=document.createElement('div');m.id='shm';m.hidden=true;m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-label',SS('dlg'));
   m.innerHTML='<div class="shbox"><div class="shbar"><button type="button" class="btn go ib" id="shgo" aria-label="Share" title="Share"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button><button type="button" class="btn ib" id="shx" aria-label="Close" title="Close"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><img class="shimg" id="shimg" alt="Infographic of the story"><p class="shtip" id="shtip"></p></div>';document.body.appendChild(m);
   const close=()=>{m.hidden=true;document.body.style.overflow=''};
   m.addEventListener('click',e=>{if(e.target==m||e.target.closest('#shx'))close()});addEventListener('keydown',e=>{if(e.key=='Escape'&&!m.hidden)close()});
-  document.getElementById('shgo').addEventListener('click',()=>{if(!SHC)return;const s=SDS[SDI];SHC.toBlob(b=>{if(!b)return;const f=new File([b],shareBlobName(),{type:'image/png'}),d={title:s.title+' · The Visible Bible',text:s.title+' — VisibleBible.org'};
+  document.getElementById('shgo').addEventListener('click',()=>{if(!SHC)return;const s=SDS[SDI];SHC.toBlob(b=>{if(!b)return;const f=new File([b],shareBlobName(),{type:'image/png'}),d={title:s.title+SS('tit'),text:s.title+' — VisibleBible.org'};
     if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],...d}).catch(()=>{});
     else if(navigator.share)navigator.share({...d,url:'https://visiblebible.org'}).catch(()=>{});
     else{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=shareBlobName();document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}},'image/png')})}
- const im=document.getElementById('shimg'),tip=document.getElementById('shtip');SHC=null;im.removeAttribute('src');im.alt='Preparing the infographic…';tip.textContent=navigator.share?'':'Tip: press and hold the picture to save it, or use Share to download it.';
+ const im=document.getElementById('shimg'),tip=document.getElementById('shtip');SHC=null;im.removeAttribute('src');im.alt=SS('wait');tip.textContent=navigator.share?'':SS('tip');
  m.hidden=false;document.body.style.overflow='hidden';m.scrollTop=0;
- shareDraw().then(c=>{SHC=c;im.alt='Infographic of the story';im.src=c.toDataURL('image/png')}).catch(()=>{im.alt='Sorry, the picture could not be made.'})}
+ shareDraw().then(c=>{SHC=c;im.alt=SS('alt');im.src=c.toDataURL('image/png')}).catch(()=>{im.alt=SS('fail')})}
 function storyDraw(){
  const box=document.getElementById('story');if(!box)return;
- if(L!='en'||!SDS||!SDS.length){box.hidden=true;return}
+ if(!STL()||SLANG!==L||!SDS||!SDS.length){box.hidden=true;return}
  archDraw();
  const s=SDS[SDI],n=SDS.length,k=eraOf(s.year),today=SDK==0;
- const d=new Date().toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
  const m=/^(\w+)\.(\d+)\.(\d+)/.exec(s.ref||''),b=m?BK.findIndex(x=>x.o==m[1]):-1;
  const lk=stLinker(s),paras=String(s.text).split(/\n\s*\n/).map(p=>`<p>${lk(p.trim())}</p>`).join('');
  const people=s.people.map((_,j)=>chip(stPid(s,j))).join(''),places=s.places.map((_,j)=>{const i=stLid(s,j);return i==null?'':`<li>${pchip(i)}${modNow(i,1)}</li>`}).join('');
  box.hidden=false;
- box.innerHTML=`<div class="sthead"><div class="stk"><div class="strow"><span class="stkick">Story of the day</span><span class="stdash" aria-hidden="true">–</span><span class="stnav">${SDK<maxBack()?'<button type="button" class="btn sb" data-st="prev" aria-label="Previous day">‹</button>':''}<span class="stdate">${esc(stDate(SDK))}</span>${SDK>0?'<button type="button" class="btn sb" data-st="next" aria-label="Next day">›</button>':''}</span><span class="stright">${today?'':'<button type="button" class="btn sb stoday" data-st="today">Today</button>'}<button type="button" class="btn sb sshare" data-st="share" aria-label="Share this story" title="Share"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button></span></div><h3>${esc(s.title)}</h3></div></div>
- <div class="stbody"><div><div class="stscene">${s.scene||''}</div>${paras}<p class="stnote">${esc(s.note||'')}</p>${b>=0?`<button type="button" class="btn" data-go="${b}:${m[2]}">Read ${esc(s.refLabel||'the passage')} →</button>`:''}</div>
- <div class="stcol2"><h4>When</h4><p class="stwhen"><b>${esc(s.when)}</b></p><button type="button" class="sttl" data-st="tl" aria-label="Show this era on the timeline">${stTl(s.year)}</button><button type="button" class="chip" data-st="tl"><i style="background:var(--e${k})"></i>${esc(en(k))} · timeline</button>
- <h4>Where</h4><p class="stwhen">${esc(s.where||'')}</p><div class="stmap">${stMap(s)}</div><ul class="stnow">${places}</ul>
- <h4>Who</h4><div>${people}</div></div></div>`;
+ box.innerHTML=`<div class="sthead"><div class="stk"><div class="strow"><span class="stkick">${SS('kick')}</span><span class="stdash" aria-hidden="true">–</span><span class="stnav">${SDK<maxBack()?`<button type="button" class="btn sb" data-st="prev" aria-label="${SS('prev')}">‹</button>`:''}<span class="stdate">${esc(stDate(SDK))}</span>${SDK>0?`<button type="button" class="btn sb" data-st="next" aria-label="${SS('next')}">›</button>`:''}</span><span class="stright">${today?'':`<button type="button" class="btn sb stoday" data-st="today">${SS('today')}</button>`}<button type="button" class="btn sb sshare" data-st="share" aria-label="${SS('sharel')}" title="${SS('share')}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button></span></div><h3>${esc(s.title)}</h3></div></div>
+ <div class="stbody"><div><div class="stscene">${s.scene||''}</div>${paras}<p class="stnote">${esc(s.note||'')}</p>${b>=0?`<button type="button" class="btn" data-go="${b}:${m[2]}">${esc(SS('read')(s.refLabel))}</button>`:''}</div>
+ <div class="stcol2"><h4>${SS('when')}</h4><p class="stwhen"><b>${esc(s.when)}</b></p><button type="button" class="sttl" data-st="tl" aria-label="${SS('tla')}">${stTl(s.year)}</button><button type="button" class="chip" data-st="tl"><i style="background:var(--e${k})"></i>${esc(en(k))} · ${SS('tl')}</button>
+ <h4>${SS('where')}</h4><p class="stwhen">${esc(s.where||'')}</p><div class="stmap">${stMap(s)}</div><ul class="stnow">${places}</ul>
+ <h4>${SS('who')}</h4><div>${people}</div></div></div>`;
 }
 document.addEventListener('click',e=>{document.querySelectorAll('details.mpop[open]').forEach(d=>{if(!d.contains(e.target)||e.target.closest('a'))d.open=false});const el=e.target.closest('#story [data-st]');if(!el||!SDS)return;const a=el.dataset.st,n=SDS.length;
  if(a=='next')setK(SDK-1);else if(a=='prev')setK(SDK+1);else if(a=='today')setK(0);
@@ -819,16 +836,16 @@ document.addEventListener('click',e=>{document.querySelectorAll('details.mpop[op
  storyDraw()});
 
 const SECS=['books','selread','read','people','timeline','map','patterns','about','faq'];
-const isStories=()=>L=='en'&&location.hash=='#stories';
-const isHome=()=>L=='en'&&!isStories()&&!SECS.includes(location.hash.slice(1));
+const isStories=()=>STL()&&location.hash=='#stories';
+const isHome=()=>STL()&&!isStories()&&!SECS.includes(location.hash.slice(1));
 let MODE0=null;
-function applyMode(){const R=document.documentElement,h=isHome(),s=isStories();R.classList.toggle('home',h);R.classList.toggle('stories',s);const nh=document.getElementById('nhome');if(nh)nh.hidden=L!='en';const ns=document.getElementById('nstories');if(ns)ns.hidden=L!='en';
+function applyMode(){const R=document.documentElement,h=isHome(),s=isStories();R.classList.toggle('home',h);R.classList.toggle('stories',s);const nh=document.getElementById('nhome');if(nh)nh.hidden=!STL();const ns=document.getElementById('nstories');if(ns)ns.hidden=!STL();
  const m=h?'home':s?'stories':'full';if(MODE0!==null&&m!=MODE0){if(m=='home')scrollTo({top:0,behavior:'instant'});else{const e=document.getElementById(s?'stories':location.hash.slice(1));if(e)requestAnimationFrame(()=>e.scrollIntoView({block:'start',behavior:'instant'}))}}MODE0=m}
 addEventListener('hashchange',applyMode);
 function archDraw(){const h=document.getElementById('homebar');if(!h||!SDS)return;const n=SDS.length,it=[];
- for(let k=0;k<Math.min(7,n);k++){const x=((SDT-k)%n+n)%n,d=new Date();d.setDate(d.getDate()-k);const lab=k==0?'Today':k==1?'Yesterday':d.toLocaleDateString('en-US',{month:'short',day:'numeric'});
+ for(let k=0;k<Math.min(7,n);k++){const x=((SDT-k)%n+n)%n,d=new Date();d.setDate(d.getDate()-k);const lab=k==0?SS('today'):k==1?SS('yest'):d.toLocaleDateString(SS('loc'),{month:'short',day:'numeric'});
   it.push(`<button type="button" class="arc${k==SDK?' on':''}" data-arc="${x}" data-k="${k}"><span class="arcs">${SDS[x].scene||''}</span><span class="arct"><small>${lab}</small><b>${esc(SDS[x].title)}</b><i>${esc(SDS[x].refLabel||'')}</i></span></button>`)}
- h.innerHTML=`<h3 class="archh">Stories from the past 7 days</h3><div class="arcg">${it.join('')}</div><div class="exp"><button type="button" class="btn expb" data-st="all">All daily stories →</button> <button type="button" class="btn expb" data-st="explore">Explore the maps, people and timeline →</button></div>`;stlistDraw()}
+ h.innerHTML=`<h3 class="archh">${SS('arch')}</h3><div class="arcg">${it.join('')}</div><div class="exp"><button type="button" class="btn expb" data-st="all">${SS('all')}</button> <button type="button" class="btn expb" data-st="explore">${SS('exp')}</button></div>`;stlistDraw()}
 let CAL=null;
 function stlistDraw(){const h=document.getElementById('stlist');if(!h||!SDS)return;const now=new Date(),mb=maxBack(),st=new Date(now.getFullYear(),now.getMonth(),now.getDate()-mb);
  if(!CAL)CAL={y:now.getFullYear(),m:now.getMonth()};
@@ -837,8 +854,8 @@ function stlistDraw(){const h=document.getElementById('stlist');if(!h||!SDS)retu
  let cells='';for(let i=0;i<lead;i++)cells+='<span class="cd off"></span>';
  for(let d=1;d<=days;d++){const dt=new Date(CAL.y,CAL.m,d),k=tn-dnum(dt);
   if(k<0||k>mb){cells+=`<span class="cd off"><b>${d}</b></span>`;continue}
-  const s=SDS[idxK(k)];cells+=`<button type="button" class="cd${k==0?' tdy':''}${k==SDK?' on':''}" data-sl="${k}" aria-label="${esc(dt.toLocaleDateString('en-US',{month:'long',day:'numeric'}))}: ${esc(s.title)}" title="${esc(s.title)}"><span class="cs">${(s.scene||'').replace('<svg','<svg preserveAspectRatio="xMidYMid slice"')}</span><b>${d}</b></button>`}
- h.innerHTML=`<div class="calh"><button type="button" class="btn sb" data-cal="-1" ${canPrev?'':'disabled'} aria-label="Previous month">‹</button><span>${first.toLocaleDateString('en-US',{month:'long',year:'numeric'})}</span><button type="button" class="btn sb" data-cal="1" ${canNext?'':'disabled'} aria-label="Next month">›</button></div><div class="calw">${['S','M','T','W','T','F','S'].map(x=>`<i>${x}</i>`).join('')}</div><div class="calg">${cells}</div>`}
+  const s=SDS[idxK(k)];cells+=`<button type="button" class="cd${k==0?' tdy':''}${k==SDK?' on':''}" data-sl="${k}" aria-label="${esc(dt.toLocaleDateString(SS('loc'),{month:'long',day:'numeric'}))}: ${esc(s.title)}" title="${esc(s.title)}"><span class="cs">${(s.scene||'').replace('<svg','<svg preserveAspectRatio="xMidYMid slice"')}</span><b>${d}</b></button>`}
+ h.innerHTML=`<div class="calh"><button type="button" class="btn sb" data-cal="-1" ${canPrev?'':'disabled'} aria-label="${SS('pm')}">‹</button><span>${first.toLocaleDateString(SS('loc'),{month:'long',year:'numeric'})}</span><button type="button" class="btn sb" data-cal="1" ${canNext?'':'disabled'} aria-label="${SS('nm')}">›</button></div><div class="calw">${SS('wk').map(x=>`<i>${x}</i>`).join('')}</div><div class="calg">${cells}</div>`}
 document.addEventListener('click',e=>{const a=e.target.closest('#homebar [data-arc]');if(a&&SDS){setK(+a.dataset.k);storyDraw();const c=document.getElementById('story');c.scrollIntoView({block:'start',behavior:'smooth'});return}
  if(e.target.closest('#homebar [data-st=explore]'))location.hash='books';if(e.target.closest('#homebar [data-st=all]'))location.hash='stories';
  const q=e.target.closest('#stories [data-sl]');if(q&&SDS){if(q.dataset.sl!='home')setK(+q.dataset.sl);storyDraw();location.hash='home'}
@@ -848,7 +865,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('#homebar [data-a
 (function(){const b=document.getElementById('gsb'),p=document.getElementById('gsearch'),ty=document.getElementById('gtype'),q=document.getElementById('gq'),sg=document.getElementById('gsug'),go=document.getElementById('ggo'),nav=document.querySelector('nav.top'),menu=document.getElementById('menu'),bg=document.getElementById('burger');if(!b||!p)return;
  const pos=()=>{p.style.top=nav.getBoundingClientRect().bottom+'px'},close=()=>{p.hidden=true;b.setAttribute('aria-expanded','false')};
  const lab=()=>{const en=L=='en';ty.options[0].text=en?'Person':t('n3');ty.options[1].text=en?'Book':t('n1');ty.options[2].text=en?'Place':t('n5');
-  q.placeholder={person:en?'Find anyone, e.g. Ruth, Herod, Mary':'',book:en?'Find a book, e.g. Ruth, Psalms':'',place:en?'Find a place, e.g. Bethel, Jordan':''}[ty.value]||''};
+  q.placeholder=STL()?{person:SS('sp'),book:SS('sb'),place:SS('sl')}[ty.value]:''};
  const find=v=>{v=v.trim().toLowerCase();if(v.length<(/[一-鿿]/.test(v)?1:2))return[];
   if(ty.value=='book')return BK.map((_,i)=>i).filter(i=>(bn(i)+' '+BK[i].n).toLowerCase().includes(v)).slice(0,10).map(i=>({i,h:esc(bn(i))}));
   if(ty.value=='person'){const r=[];for(let i=0;i<PE.length&&r.length<10;i++)if(PE[i].n.toLowerCase().includes(v)||(Z&&Z.P[i]&&Z.P[i][0].toLowerCase().includes(v)))r.push({i,h:`${esc(pn(i))} <span class="note">· ${PE[i].v} ${t('verses')}</span>`});return r}
@@ -899,7 +916,7 @@ function applyStatic(){syncUrl();syncMeta();$('#srcs').innerHTML=SRCS.map(([l,t]
  $('#bsel').innerHTML=BK.map((b,i)=>`<option value="${i}">${esc(bn(i))}</option>`).join('');$('#bsel').value=CB;$('#bsellab').textContent=t('read');
  const mv=$('#mfilter').value;$('#mfilter').innerHTML=`<option value="all">${t('whole')}</option><option value="ot">${t('ot')}</option><option value="nt">${t('nt')}</option>`+BK.map((b,i)=>`<option value="b${i}">${esc(bn(i))}</option>`).join('');$('#mfilter').value=mv||'all';
 }
-function render(){applyStatic();applyMode();storyDraw();if(kingsDraw)kingsDraw();jRender();if(stageDraw)stageDraw();if(themeDraw)themeDraw();showBook(CB);openRead(RB,RC,false);if(netDraw)netDraw();if(SEL!=null)selectPerson(SEL,false);if(lifeDraw)lifeDraw();setEra(ERA,true);drawMap();if(PSEL!=null)selectPlace(PSEL,false);initPatterns()}
+function render(){applyStatic();stStatic();applyMode();loadStoryLang();storyDraw();if(kingsDraw)kingsDraw();jRender();if(stageDraw)stageDraw();if(themeDraw)themeDraw();showBook(CB);openRead(RB,RC,false);if(netDraw)netDraw();if(SEL!=null)selectPerson(SEL,false);if(lifeDraw)lifeDraw();setEra(ERA,true);drawMap();if(PSEL!=null)selectPlace(PSEL,false);initPatterns()}
 
 function init(){
  $('#shelf').onclick=e=>{const b=e.target.closest('.bk');if(b)pickBook(+b.dataset.b)};
