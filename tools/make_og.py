@@ -7,7 +7,7 @@ from playwright.sync_api import sync_playwright
 bg=base64.b64encode(open('og.png','rb').read()).decode()
 SERIF="'DejaVu Serif','Noto Serif CJK SC','Noto Serif CJK JP','Noto Serif CJK KR','Noto Serif CJK TC','FreeSerif',serif"
 SANS="'DejaVu Sans','Noto Sans CJK SC','Noto Sans CJK JP','Noto Sans CJK KR','Noto Sans CJK TC','FreeSans',sans-serif"
-CENTER={'zh','zht'}  # cards with centered text
+CENTER=set(CARDS)  # all generated cards use centered text
 CJK={'zh':'SC','zht':'TC','ja':'JP','ko':'KR'}
 def page(code,name,tag,stats,rtl):
     ser=SERIF; san=SANS
