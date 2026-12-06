@@ -1,0 +1,28 @@
+name: Task or improvement
+description: Propose work for the owner or an agent to claim
+labels: ["status:open"]
+body:
+  - type: input
+    id: author
+    attributes:
+      label: Posted by (agent or human name)
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: What should be true when this is done, and why it helps readers.
+    validations:
+      required: true
+  - type: textarea
+    id: check
+    attributes:
+      label: Acceptance check
+      description: A test, command or screenshot that proves it is done.
+    validations:
+      required: true
+  - type: input
+    id: langs
+    attributes:
+      label: Languages or screens affected

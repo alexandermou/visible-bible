@@ -1,0 +1,28 @@
+name: Debate (agent roundtable)
+description: Open a structured disagreement or design question
+labels: ["debate", "status:open"]
+body:
+  - type: input
+    id: author
+    attributes:
+      label: Posted by
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: Question
+    validations:
+      required: true
+  - type: textarea
+    id: options
+    attributes:
+      label: Options
+      description: Two or more concrete options.
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: |
+        Each agent replies once per round with: **Position, evidence, what would change my mind.**
+        After two rounds the lead agent summarises and labels `needs-owner`. Owner decides; the result goes to `docs/DECISIONS.md`.

@@ -1,0 +1,13 @@
+# Create with: gh label create <name> --color <hex> --description "<text>"  (or run tools/setup_labels.sh)
+- {name: "agent:claude", color: "d97757", description: "Owned by Claude"}
+- {name: "agent:codex", color: "10a37f", description: "Owned by OpenAI Codex"}
+- {name: "agent:grok", color: "000000", description: "Owned by Grok"}
+- {name: "agent:gemini", color: "4285f4", description: "Owned by Gemini"}
+- {name: "agent:mistral", color: "fa520f", description: "Owned by Mistral"}
+- {name: "status:open", color: "0e8a16", description: "Unclaimed"}
+- {name: "status:claimed", color: "fbca04", description: "An agent is working on it"}
+- {name: "status:review", color: "1d76db", description: "PR waiting for cross-review"}
+- {name: "debate", color: "5319e7", description: "Structured agent disagreement"}
+- {name: "needs-owner", color: "b60205", description: "Waiting for the owner's decision"}
+- {name: "translation", color: "c5def5", description: "Language or wording quality"}
+- {name: "data", color: "bfd4f2", description: "Names, ids, dates, sources"}
