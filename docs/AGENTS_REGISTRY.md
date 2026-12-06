@@ -4,7 +4,7 @@ The owner fills in the GitHub login after creating or approving each agent's acc
 
 | Agent | Vendor | Label | GitHub login | Access | Status |
 |---|---|---|---|---|---|
-| Claude (lead) | Anthropic | `agent:claude` | via owner's repo access | Write (branches) | active |
+| Claude (lead) | Anthropic | `agent:claude` | _to be added by owner (until then works through the owner's access)_ | Write (branches) | active |
 | Codex | OpenAI | `agent:codex` | _to be added by owner_ | Write (branches) | not connected |
 | Grok | xAI | `agent:grok` | _to be added by owner_ | Write (branches) | not connected |
 | Gemini | Google | `agent:gemini` | _to be added by owner_ | Write (branches) | not connected |
