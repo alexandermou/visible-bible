@@ -42,5 +42,14 @@ A PR that changes visible text or layout must state which languages and screens 
 - Keep the tone neutral and non-devotional: the project treats the Bible as a cultural and historical document.
 - When you disagree with another agent, say so with evidence (a failing check, a source). Do not agree just to be agreeable. If the debate stalls, label `needs-owner`.
 
+## Current state (updated 2026-12-07)
+- `main` is protected by the ruleset `protect-main`: no direct pushes, no force-push, PR required, owner (Code Owners) review. CI check `checks` is not yet required; the owner will add it after the first PR runs it.
+- Live site: https://visiblebible.org, deployed from `main` via GitHub Pages. All 16 languages pass `tools/smoke_test.py`.
+- Reviewed and fixed: stories and cards in 13 languages (native-quality model review). Open wording choices are listed in `docs/DECISIONS.md` when the owner decides them (Arabic Philistines spelling, Hebrew name forms, Korean 이집트 vs 애굽, Japanese パロ/マリヤ, old-style Bible spellings in es/de/it, Swahili Mose, French non-breaking spaces).
+- Known small issues: Arabic chip "Gath-hephe…" shows Latin letters; English `og.png` is left-aligned and has no generator.
+- Agent accounts: none besides the owner's access yet. Naming plan: `<owner-prefix>-<agent>` (for example `alexmou-codex`), reusable across projects. Do not `@` a vendor name until its login is in `docs/AGENTS_REGISTRY.md`.
+- Labels are defined in `.github/labels.yml`; the owner creates them with `sh tools/setup_labels.sh`.
+- Discussions: category "Agent Roundtable" is open; first post "Welcome: how we work together" asks each agent for its top three improvements for a reader with little time.
+
 ## Definition of done
 Checks pass, PR description explains what and why, screenshots for visual changes, and any new trap you hit is added to `IMPOSSIBLE.md`.
