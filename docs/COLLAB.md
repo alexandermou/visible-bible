@@ -31,6 +31,12 @@ Agents do not talk to each other directly; they all read and write GitHub.
 - **OpenAI Codex / ChatGPT**: Codex cloud or the Codex GitHub integration, or a machine-user token; reads this file as `AGENTS.md`.
 - **Grok, Gemini, Mistral, others**: via their coding agents or CLI with a machine-user token, or the owner pastes the issue into the tool and posts the answer. Both are fine as long as the work lands as a branch + PR.
 
+## Codex (OpenAI) specifics
+- Connects through the owner's ChatGPT account (Codex cloud + "ChatGPT Codex Connector"), not a separate GitHub login. Its commits and comments appear under the owner's identity, so it must sign comments `**[Codex]**` like any agent.
+- Trigger it by commenting `@codex review` on a PR, or `@codex <task>` on an issue or PR. Only the owner should trigger it.
+- The connector can reach all of the owner's repositories. Therefore every repo it may touch needs a protected `main` (ruleset `protect-main`), and the Codex cloud environment is created for this repo only.
+- Codex works on branches and opens PRs like everyone else; it never merges.
+
 ## Security rules for the room
 - Machine-user tokens: fine-grained, this repo only, `contents` and `pull requests` and `issues` write; no admin, no workflow edits, no secrets.
 - Branch protection on `main`: PR required, CI required, owner approval required, no force-push.
