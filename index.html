@@ -303,6 +303,7 @@ nav.top a{color:#fff;text-decoration:none;padding:14px 10px;white-space:nowrap;f
 .story h3{margin:2px 0 0;font-size:clamp(22px,4.6vw,30px);line-height:1.2;color:var(--ink)}
 .stnav{display:flex;gap:6px;align-items:center}.stnav .btn{min-height:40px;padding:4px 12px}
 .stbody{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:6px 24px;padding:8px 18px 18px}
+#continue-reading{margin:0 0 16px}#continue-reading .btn{max-width:100%;white-space:normal;overflow-wrap:anywhere;text-align:start;min-height:44px}
 .hero .story .streading{margin:4px 0 6px;color:var(--mute);font-size:13px;line-height:1.5;overflow-wrap:anywhere}
 .stscene{border-radius:10px;overflow:hidden;line-height:0}.stscene svg{display:block;width:100%;height:auto}
 .story p{margin:10px 0;font-size:17px;line-height:1.55}.story .stnote{font-size:14px;color:var(--mute);margin:8px 0}
@@ -447,6 +448,7 @@ footer{background:var(--lapis);color:#d3d9ea;font-size:14px}footer a{color:var(-
 <section id="books" class="band hero"><div class="wrap">
 <h1 data-i="h1">The Bible as a library you can see</h1>
 <p class="lead" data-i="lead">66 books, 1,189 chapters, 31,102 verses, about 3,000 named people and 1,200 mapped places. Each bar below is one book, drawn to its true length. Tap one to start.</p>
+<div class="homeonly" id="continue-reading" hidden></div>
 <div class="story" id="story" hidden></div>
 <div id="homebar" class="homeonly"></div>
 <div class="shelf" id="shelf"><div><h4 data-i="ot">Old Testament · 39 books · 23,145 verses</h4><div class="hbs" id="shOT" role="list"></div></div><div><h4 data-i="nt">New Testament · 27 books · 7,957 verses</h4><div class="hbs" id="shNT" role="list"></div></div></div>
@@ -666,9 +668,9 @@ const STL=()=>true;
 const SSF=(k,v)=>{const x=SS(k);return typeof x=='function'?x(v):String(x).replace('{}',v==null?'':v)};
 const WK=()=>Array.from({length:7},(_,i)=>new Date(2023,0,1+i).toLocaleDateString(SS('loc'),{weekday:'narrow'}));
 const STX=()=>({ja:{nb:1},ko:{nb:1},he:{nb:1},ar:{nb:1},zh:{nb:1},zht:{nb:1},ru:{sfx:3},el:{sfx:3},tr:{sfx:3},de:{sfx:2},sw:{sfx:2}})[L]||{};
-const STR={en:{readingTime:{one:'{} min read',other:'{} min read'},sc:', ',loc:'en-US',sub:'Explore the Bible via stories & visualization',foot:'Explore the Bible through stories, maps, people and timelines',brand:'The Visible Bible',kick:'Story of the day',today:'Today',yest:'Yesterday',prev:'Previous day',next:'Next day',share:'Share',sharel:'Share this story',read:r=>`Read ${r||'the passage'} →`,when:'When',where:'Where',who:'Who',tl:'timeline',tla:'Show this era on the timeline',whoq:'Who was this?',plq:'About this place',openm:'Open in Google Maps',openp:m=>`Open ${m} in Google Maps`,now:'Today: ',q1:' <i>(site widely accepted)</i>',q2:' <i>(site uncertain)</i>',arch:'Stories from the past 7 days',all:'All daily stories →',exp:'Explore the maps, people and timeline →',wk:['S','M','T','W','T','F','S'],pm:'Previous month',nm:'Next month',h1:'Daily stories',lead:"Tap a date to read that day's story, with its map, people and timeline.",back:"← Back to today's story",home:'Home',ds:'Daily stories',wait:'Preparing the infographic…',alt:'Infographic of the story',fail:'Sorry, the picture could not be made.',tip:'Tip: press and hold the picture to save it, or use Share to download it.',dlg:'Story infographic',lw:'WHO',lwh:'WHEN',lwr:'WHERE',tit:' · The Visible Bible',close:'Close',stitle:'Share',sp:'Find anyone, e.g. Ruth, Herod, Mary',sb:'Find a book, e.g. Ruth, Psalms',sl:'Find a place, e.g. Bethel, Jordan'},
-zh:{readingTime:{other:'约 {} 分钟阅读'},sc:'，',loc:'zh-CN',sub:'用故事与可视化探索圣经',foot:'通过故事、地图、人物和时间线探索圣经',brand:'看得见的圣经',kick:'每日故事',today:'今天',yest:'昨天',prev:'前一天',next:'后一天',share:'分享',sharel:'分享这个故事',read:r=>`阅读${r||'这段经文'} →`,when:'时间',where:'地点',who:'人物',tl:'时间线',tla:'在时间线上查看这个时代',whoq:'这是谁？',plq:'关于这个地点',openm:'在谷歌地图中打开',openp:m=>`在谷歌地图中打开${m}`,now:'今天：',q1:' <i>（位置为普遍接受的说法）</i>',q2:' <i>（位置存疑）</i>',arch:'最近 7 天的故事',all:'全部每日故事 →',exp:'探索地图、人物和时间线 →',wk:['日','一','二','三','四','五','六'],pm:'上个月',nm:'下个月',h1:'每日故事',lead:'点选日期，阅读当天的故事，以及相关的地图、人物和时间线。',back:'← 回到今天的故事',home:'首页',ds:'每日故事',wait:'正在生成长图……',alt:'故事长图',fail:'抱歉，图片生成失败。',tip:'提示：长按图片即可保存，或点分享来下载。',dlg:'故事长图',lw:'人物',lwh:'时间',lwr:'地点',tit:' · 看得见的圣经',close:'关闭',stitle:'分享',sp:'查找人物，例如 路得、希律、马利亚',sb:'查找书卷，例如 路得记、诗篇',sl:'查找地点，例如 伯特利、约旦'},
-zht:{readingTime:{other:'約 {} 分鐘閱讀'},sc:'，',loc:'zh-TW',sub:'用故事與視覺化探索聖經',foot:'透過故事、地圖、人物和時間線探索聖經',brand:'看得見的聖經',kick:'每日故事',today:'今天',yest:'昨天',prev:'前一天',next:'後一天',share:'分享',sharel:'分享這個故事',read:r=>`閱讀${r||'這段經文'} →`,when:'時間',where:'地點',who:'人物',tl:'時間線',tla:'在時間線上檢視這個時代',whoq:'這是誰？',plq:'關於這個地點',openm:'在谷歌地圖中開啟',openp:m=>`在谷歌地圖中開啟${m}`,now:'今天：',q1:' <i>（位置為普遍接受的說法）</i>',q2:' <i>（位置存疑）</i>',arch:'最近 7 天的故事',all:'全部每日故事 →',exp:'探索地圖、人物和時間線 →',wk:['日','一','二','三','四','五','六'],pm:'上個月',nm:'下個月',h1:'每日故事',lead:'點選日期，閱讀當天的故事，以及相關的地圖、人物和時間線。',back:'← 回到今天的故事',home:'首頁',ds:'每日故事',wait:'正在生成長圖……',alt:'故事長圖',fail:'抱歉，圖片生成失敗。',tip:'提示：長按圖片即可儲存，或點分享來下載。',dlg:'故事長圖',lw:'人物',lwh:'時間',lwr:'地點',tit:' · 看得見的聖經',close:'關閉',stitle:'分享',sp:'查詢人物，例如 路得、希律、馬利亞',sb:'查詢書卷，例如 路得記、詩篇',sl:'查詢地點，例如 伯特利、約旦'}};
+const STR={en:{continueReading:"Continue reading",readingTime:{one:'{} min read',other:'{} min read'},sc:', ',loc:'en-US',sub:'Explore the Bible via stories & visualization',foot:'Explore the Bible through stories, maps, people and timelines',brand:'The Visible Bible',kick:'Story of the day',today:'Today',yest:'Yesterday',prev:'Previous day',next:'Next day',share:'Share',sharel:'Share this story',read:r=>`Read ${r||'the passage'} →`,when:'When',where:'Where',who:'Who',tl:'timeline',tla:'Show this era on the timeline',whoq:'Who was this?',plq:'About this place',openm:'Open in Google Maps',openp:m=>`Open ${m} in Google Maps`,now:'Today: ',q1:' <i>(site widely accepted)</i>',q2:' <i>(site uncertain)</i>',arch:'Stories from the past 7 days',all:'All daily stories →',exp:'Explore the maps, people and timeline →',wk:['S','M','T','W','T','F','S'],pm:'Previous month',nm:'Next month',h1:'Daily stories',lead:"Tap a date to read that day's story, with its map, people and timeline.",back:"← Back to today's story",home:'Home',ds:'Daily stories',wait:'Preparing the infographic…',alt:'Infographic of the story',fail:'Sorry, the picture could not be made.',tip:'Tip: press and hold the picture to save it, or use Share to download it.',dlg:'Story infographic',lw:'WHO',lwh:'WHEN',lwr:'WHERE',tit:' · The Visible Bible',close:'Close',stitle:'Share',sp:'Find anyone, e.g. Ruth, Herod, Mary',sb:'Find a book, e.g. Ruth, Psalms',sl:'Find a place, e.g. Bethel, Jordan'},
+zh:{continueReading:"继续阅读",readingTime:{other:'约 {} 分钟阅读'},sc:'，',loc:'zh-CN',sub:'用故事与可视化探索圣经',foot:'通过故事、地图、人物和时间线探索圣经',brand:'看得见的圣经',kick:'每日故事',today:'今天',yest:'昨天',prev:'前一天',next:'后一天',share:'分享',sharel:'分享这个故事',read:r=>`阅读${r||'这段经文'} →`,when:'时间',where:'地点',who:'人物',tl:'时间线',tla:'在时间线上查看这个时代',whoq:'这是谁？',plq:'关于这个地点',openm:'在谷歌地图中打开',openp:m=>`在谷歌地图中打开${m}`,now:'今天：',q1:' <i>（位置为普遍接受的说法）</i>',q2:' <i>（位置存疑）</i>',arch:'最近 7 天的故事',all:'全部每日故事 →',exp:'探索地图、人物和时间线 →',wk:['日','一','二','三','四','五','六'],pm:'上个月',nm:'下个月',h1:'每日故事',lead:'点选日期，阅读当天的故事，以及相关的地图、人物和时间线。',back:'← 回到今天的故事',home:'首页',ds:'每日故事',wait:'正在生成长图……',alt:'故事长图',fail:'抱歉，图片生成失败。',tip:'提示：长按图片即可保存，或点分享来下载。',dlg:'故事长图',lw:'人物',lwh:'时间',lwr:'地点',tit:' · 看得见的圣经',close:'关闭',stitle:'分享',sp:'查找人物，例如 路得、希律、马利亚',sb:'查找书卷，例如 路得记、诗篇',sl:'查找地点，例如 伯特利、约旦'},
+zht:{continueReading:"繼續閱讀",readingTime:{other:'約 {} 分鐘閱讀'},sc:'，',loc:'zh-TW',sub:'用故事與視覺化探索聖經',foot:'透過故事、地圖、人物和時間線探索聖經',brand:'看得見的聖經',kick:'每日故事',today:'今天',yest:'昨天',prev:'前一天',next:'後一天',share:'分享',sharel:'分享這個故事',read:r=>`閱讀${r||'這段經文'} →`,when:'時間',where:'地點',who:'人物',tl:'時間線',tla:'在時間線上檢視這個時代',whoq:'這是誰？',plq:'關於這個地點',openm:'在谷歌地圖中開啟',openp:m=>`在谷歌地圖中開啟${m}`,now:'今天：',q1:' <i>（位置為普遍接受的說法）</i>',q2:' <i>（位置存疑）</i>',arch:'最近 7 天的故事',all:'全部每日故事 →',exp:'探索地圖、人物和時間線 →',wk:['日','一','二','三','四','五','六'],pm:'上個月',nm:'下個月',h1:'每日故事',lead:'點選日期，閱讀當天的故事，以及相關的地圖、人物和時間線。',back:'← 回到今天的故事',home:'首頁',ds:'每日故事',wait:'正在生成長圖……',alt:'故事長圖',fail:'抱歉，圖片生成失敗。',tip:'提示：長按圖片即可儲存，或點分享來下載。',dlg:'故事長圖',lw:'人物',lwh:'時間',lwr:'地點',tit:' · 看得見的聖經',close:'關閉',stitle:'分享',sp:'查詢人物，例如 路得、希律、馬利亞',sb:'查詢書卷，例如 路得記、詩篇',sl:'查詢地點，例如 伯特利、約旦'}};
 const SS=k=>{const x=STR[L]&&STR[L][k];return x!=null?x:STR.en[k]};
 let MODZ=null,SLANG=null;
 function stStatic(){const q=(i,v,a)=>{const e=document.getElementById(i);if(e){if(a)e.setAttribute(a,v);else e.textContent=v}};
@@ -696,7 +698,7 @@ function loadStoryLang(){if(!STL()||SLANG===L)return;const l=L;SLANG=l;const zl=
  const f=nw?fetch(ROOT+'data/'+l+'/story.json').then(r=>r.json()).then(o=>[o.modern,o.stories,o.ui]):Promise.all([zl?fetch(d+'modern.json').then(r=>r.json()):null,fetch(d+'stories.json').then(r=>r.json())]);
  f.then(([z,a,ui])=>{if(L!=l)return;if(ui)STR[l]={...ui};MODZ=z;
   if((zl||nw)&&Z)a.forEach(s=>{const n=s.zn;if(!n)return;for(const k in n.P)if(nw||!Z.P[k])Z.P[k]=[n.P[k],[n.P[k]]];for(const k in n.L)if(nw||!Z.L[k])Z.L[k]=[n.L[k],[n.L[k]]]});
-  SDS=a;SDT=((STDAY()%a.length)+a.length)%a.length;setK(SDK);stStatic();storyDraw();if(PSEL!=null&&PLI[PSEL])selectPlace(PSEL,false)}).catch(()=>{SLANG=null;document.documentElement.classList.remove('home')})}
+  SDS=a;SDT=((STDAY()%a.length)+a.length)%a.length;setK(SDK);stStatic();continueDraw();storyDraw();if(PSEL!=null&&PLI[PSEL])selectPlace(PSEL,false)}).catch(()=>{SLANG=null;document.documentElement.classList.remove('home')})}
 function storyInit(){fetch(ROOT+'data/modern.json').then(r=>r.json()).then(m=>{MOD=m;if(SDS)storyDraw();if(PSEL!=null&&PLI[PSEL])selectPlace(PSEL,false)}).catch(()=>{});loadStoryLang()}
 const stPid=(s,k)=>s.pi&&s.pi[k]!=null?s.pi[k]:PE.findIndex(p=>p.n==s.people[k]);
 const stLid=(s,k)=>s.li&&s.li[k]!=null?s.li[k]:(PL.find(p=>p.n==s.places[k])||{}).i;
@@ -938,7 +940,7 @@ function applyStatic(){syncUrl();syncMeta();$('#srcs').innerHTML=SRCS.map(([l,t]
  $('#bsel').innerHTML=BK.map((b,i)=>`<option value="${i}">${esc(bn(i))}</option>`).join('');$('#bsel').value=CB;$('#bsellab').textContent=t('read');
  const mv=$('#mfilter').value;$('#mfilter').innerHTML=`<option value="all">${t('whole')}</option><option value="ot">${t('ot')}</option><option value="nt">${t('nt')}</option>`+BK.map((b,i)=>`<option value="b${i}">${esc(bn(i))}</option>`).join('');$('#mfilter').value=mv||'all';
 }
-function render(){applyStatic();stStatic();applyMode();loadStoryLang();storyDraw();if(kingsDraw)kingsDraw();jRender();if(stageDraw)stageDraw();if(themeDraw)themeDraw();showBook(CB);openRead(RB,RC,false);if(netDraw)netDraw();if(SEL!=null)selectPerson(SEL,false);if(lifeDraw)lifeDraw();setEra(ERA,true);drawMap();if(PSEL!=null)selectPlace(PSEL,false);initPatterns()}
+function render(){applyStatic();stStatic();applyMode();loadStoryLang();storyDraw();if(kingsDraw)kingsDraw();jRender();if(stageDraw)stageDraw();if(themeDraw)themeDraw();showBook(CB);openRead(RB,RC,false,0,0,false);continueDraw();if(netDraw)netDraw();if(SEL!=null)selectPerson(SEL,false);if(lifeDraw)lifeDraw();setEra(ERA,true);drawMap();if(PSEL!=null)selectPlace(PSEL,false);initPatterns()}
 
 function init(){
  $('#shelf').onclick=e=>{const b=e.target.closest('.bk');if(b)pickBook(+b.dataset.b)};
@@ -974,9 +976,23 @@ function showBook(i){
 
 /* ---------- reader ---------- */
 const TXT={},LT={};let RB=0,RC=1;
-const LAST={};let HL=false;
+const LAST={};let HL=false,RESUME=null;
+function continueDraw(){
+ const box=document.getElementById('continue-reading');box.hidden=!RESUME;
+ if(!RESUME){box.replaceChildren();return}
+ const {b,c}=RESUME;
+ box.innerHTML=`<button type="button" class="btn" data-go="${b}:${c}">${esc(SS('continueReading'))} · ${esc(bn(b))} ${esc(LX().chap?LX().chap(c):c)}</button>`;
+}
 function savePos(){try{document.cookie='vbpos='+encodeURIComponent(JSON.stringify({b:RB,c:LAST}))+';max-age=31536000;path=/;SameSite=Lax'}catch(e){}}
-function loadPos(){try{const m=document.cookie.match(/(?:^|; )vbpos=([^;]*)/);if(!m)return;const o=JSON.parse(decodeURIComponent(m[1]));if(o.c&&typeof o.c=='object')for(const k in o.c){const b=+k,c=+o.c[k];if(Number.isInteger(b)&&b>=0&&b<BK.length&&Number.isInteger(c)&&c>=1&&c<=BK[b].ch)LAST[b]=c}if(Number.isInteger(o.b)&&LAST[o.b]){CB=RB=o.b;RC=LAST[o.b]}}catch(e){}}
+function loadPos(){try{
+ const m=document.cookie.match(/(?:^|;\s*)vbpos=([^;]*)/);if(!m)return;
+ const o=JSON.parse(decodeURIComponent(m[1]));
+ if(!o||!Number.isInteger(o.b)||o.b<0||o.b>=BK.length||!o.c||typeof o.c!='object'||Array.isArray(o.c))return;
+ const entries=Object.entries(o.c);
+ if(!entries.length||entries.some(([k,c])=>!/^\d+$/.test(k)||String(+k)!==k||+k>=BK.length||!Number.isInteger(c)||c<1||c>BK[+k].ch))return;
+ if(!Object.hasOwn(o.c,o.b))return;
+ Object.assign(LAST,o.c);CB=RB=o.b;RC=LAST[o.b];RESUME={b:RB,c:RC};
+}catch(e){}}
 const CHK=[0,0,1,1,1,2,2,2,2,2,3,3,3,4,4,4,4,4,5,5,5,5,6,6,6,7,7,7,7,7,7,7,7,7,7,7,7,7,7,8,8,8,8,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9];const CHP={};
 function chunk(dir,b){const k=dir+'/'+CHK[b];return CHP[k]??=fetch(`${ROOT}data/${dir}/c${CHK[b]}.json`).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{delete CHP[k];throw e})}
 async function loadBook(b){if(!TXT[b])Object.assign(TXT,await chunk('text',b));if(L!='en'&&!(LT[L]&&LT[L][b])){const l=L;Object.assign(LT[l]??={},await chunk(l,b))}return TXT[b]}
@@ -994,8 +1010,8 @@ function fitRead(){const p=document.querySelector('#text p.rd'),b=document.query
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitRead);
 addEventListener('resize',()=>{clearTimeout(RDT);RDT=setTimeout(fitRead,150)});
 document.body.addEventListener('click',e=>{const b=e.target.closest('.rd-more');if(!b)return;RDX=!RDX;fitRead();if(!RDX)document.getElementById('text').scrollIntoView({block:'start',behavior:'smooth'})});
-async function openRead(b,c,jump,v=0,end=v){
- RB=b;RC=c;LAST[b]=c;if(b!=CB)showBook(b);savePos();if(jump)RDX=v>0;if(jump)goHash('read');
+async function openRead(b,c,jump,v=0,end=v,persist=true){
+ RB=b;RC=c;LAST[b]=c;if(b!=CB)showBook(b);if(persist){savePos();RESUME={b,c};continueDraw()}if(jump)RDX=v>0;if(jump)goHash('read');
  const rows=await loadBook(b);if(RB!=b||RC!=c)return;const zt=L!='en'&&Z?LT[L][b]:null;
  const per={};rows.forEach(r=>{(per[r[0]]=per[r[0]]||new Set());r[3].forEach(p=>per[r[0]].add(p))});
  const mx=Math.max(1,...Object.values(per).map(s=>s.size));
