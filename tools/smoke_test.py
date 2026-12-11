@@ -95,7 +95,9 @@ for l in LANGS:
 if BROWSER:
     from playwright.sync_api import sync_playwright
     with sync_playwright() as p:
-        b = p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
+        import os
+        kw = {'executable_path': '/usr/bin/google-chrome'} if os.path.exists('/usr/bin/google-chrome') else {}
+        b = p.chromium.launch(args=['--no-sandbox'], **kw)
         for l in LANGS:
             pg = b.new_page(); errs = []
             pg.on('pageerror', lambda e: errs.append(str(e)))
