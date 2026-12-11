@@ -107,3 +107,12 @@ Last updated: 2026-12-05. Model used so far: Claude Sonnet 5.5 (claude.ai mobile
 
 ## Related docs
 - `docs` live in the Claude project "Bible Visualization": `claude/bible-seen-site.md` (how the site is built), `claude/impossible.md` (same list, kept in sync).
+
+### 18. Cookie-only progress that never leaves the browser — BY DESIGN
+- **Task / ask:** issue #7, Continue reading: retain `vbpos` as the only storage and state that progress never leaves the browser.
+- **Context / failed check:** standard cookies are automatically included in matching same-origin HTTP requests. A browser-only guarantee cannot truthfully be made for the existing root-path cookie.
+- **Model / date:** Codex, 2026-12-11.
+- **Why:** Inherited storage semantics, not an implementation limitation.
+- **Workaround:** preserve the authorized cookie-only design, add no requests or trackers, and document that the app does not upload progress while the browser can send the existing cookie to the same origin.
+- **Retry plan:** owner can choose browser-only storage in a separate change if that privacy guarantee is required.
+- **Lesson:** distinguish “no app upload” from “never transmitted” when documenting cookies.

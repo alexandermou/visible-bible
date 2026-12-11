@@ -117,7 +117,38 @@ if BROWSER:
                 fail('%s: reading-time label missing' % l)
             if 'undefined' in pg.inner_text('body'):
                 fail('%s: "undefined" visible on the page' % l)
+            # The initial reader render must not invent a saved position.
+            resume = pg.locator('#continue-reading')
+            if resume.is_visible() or any(c['name'] == 'vbpos' for c in pg.context.cookies()):
+                fail('%s: first visit has a saved position' % l)
             pg.close()
+        # Saved-position regression checks on mobile, including both RTL languages.
+        from urllib.parse import quote
+        for l in ['en', 'he', 'ja', 'ar']:
+            for value, visible in [(quote(json.dumps({'b': 8, 'c': {'8': 17}})), True),
+                                   ('%E0%A4%A', False),
+                                   (quote(json.dumps({'b': 8, 'c': {'8': 99}})), False)]:
+                ctx = b.new_context(viewport={'width': 390, 'height': 844})
+                ctx.add_cookies([{'name': 'vbpos', 'value': value, 'url': BASE + '/'}])
+                pg = ctx.new_page(); errs = []
+                pg.on('pageerror', lambda e: errs.append(str(e)))
+                try:
+                    pg.goto(BASE + ('/' if l == 'en' else '/' + l + '/'))
+                    pg.locator('#story .streading').wait_for(state='visible')
+                    resume = pg.locator('#continue-reading')
+                    if resume.is_visible() != visible:
+                        fail('%s: saved-position visibility incorrect' % l)
+                    if pg.evaluate('document.documentElement.scrollWidth > innerWidth'):
+                        fail('%s: mobile horizontal overflow' % l)
+                    if visible:
+                        chapter = resume.inner_text().split(' · ', 1)[1]
+                        resume.locator('button').click()
+                        pg.wait_for_function("location.hash === '#read' && document.querySelector('#text h3')?.textContent === " + json.dumps(chapter))
+                    if errs: fail('%s: saved-position page errors %s' % (l, errs[:2]))
+                except Exception as e:  # noqa
+                    fail('%s: saved-position check failed: %s' % (l, str(e)[:120]))
+                finally:
+                    ctx.close()
         b.close()
 
 print('\n%d language(s) checked against %s: %s' % (len(LANGS), BASE, 'OK' if not fails else '%d failure(s)' % len(fails)))
