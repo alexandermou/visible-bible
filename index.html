@@ -350,7 +350,7 @@ select,input[type=search]{min-height:44px;padding:8px 12px;border-radius:8px;bor
 @media(min-width:600px) and (max-width:860px){.reader .side{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}}
 .text{font:18px/1.75 "Source Serif 4",Georgia,serif;max-width:68ch}
 .text h3{font-size:32px}
-#text{scroll-margin-top:120px}.text p.clamp{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:6;line-clamp:6;overflow:hidden}.rd-more,.ev-more{display:block;background:none;border:0;padding:8px 2px;margin:4px 0 0;font:600 15px "Work Sans",sans-serif;color:var(--link);cursor:pointer;text-decoration:underline;min-height:40px}.rd-more[hidden],.ev-more[hidden]{display:none}
+#text{scroll-margin-top:120px}.verse-hit{background:color-mix(in srgb,var(--gold) 30%,var(--card));color:inherit;scroll-margin-top:140px}.text p.clamp{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:6;line-clamp:6;overflow:hidden}.rd-more,.ev-more{display:block;background:none;border:0;padding:8px 2px;margin:4px 0 0;font:600 15px "Work Sans",sans-serif;color:var(--link);cursor:pointer;text-decoration:underline;min-height:40px}.rd-more[hidden],.ev-more[hidden]{display:none}
 .text sup{color:var(--red);font:600 11px "Work Sans",sans-serif;margin:0 3px 0 6px}
 .nm{background:none;border:0;padding:0;font:inherit;color:var(--link);border-bottom:1.5px dotted currentColor;cursor:pointer}
 .nm.pl{color:var(--red)}
@@ -824,12 +824,14 @@ function storyDraw(){
  if(!STL()||SLANG!==L||!SDS||!SDS.length){box.hidden=true;return}
  archDraw();
  const s=SDS[SDI],n=SDS.length,k=eraOf(s.year),today=SDK==0;
- const m=/^(\w+)\.(\d+)\.(\d+)/.exec(s.ref||''),b=m?BK.findIndex(x=>x.o==m[1]):-1;
+ const m=/^(\w+)\.(\d+)\.(\d+)(?:[-–](\d+))?$/.exec(s.ref||''),b=m?BK.findIndex(x=>x.o==m[1]):-1;
+ // Localized labels may supply a verse range; ref remains the book/chapter fallback.
+ const vr=/[:：](\d+)(?:\s*[-–]\s*(\d+))?/.exec(s.refLabel||''),v=vr?+vr[1]:m?+m[3]:0,end=vr?+(vr[2]||vr[1]):m?+(m[4]||m[3]):0;
  const lk=stLinker(s),paras=String(s.text).split(/\n\s*\n/).map(p=>`<p>${lk(p.trim())}</p>`).join('');
  const people=s.people.map((_,j)=>chip(stPid(s,j))).join(''),places=s.places.map((_,j)=>{const i=stLid(s,j);return i==null?'':`<li>${pchip(i)}${modNow(i,1)}</li>`}).join('');
  box.hidden=false;
  box.innerHTML=`<div class="sthead"><div class="stk"><div class="strow"><span class="stkick">${SS('kick')}</span><span class="stdash" aria-hidden="true">–</span><span class="stnav">${SDK<maxBack()?`<button type="button" class="btn sb" data-st="prev" aria-label="${SS('prev')}">‹</button>`:''}<span class="stdate">${esc(stDate(SDK))}</span>${SDK>0?`<button type="button" class="btn sb" data-st="next" aria-label="${SS('next')}">›</button>`:''}</span><span class="stright">${today?'':`<button type="button" class="btn sb stoday" data-st="today">${SS('today')}</button>`}<button type="button" class="btn sb sshare" data-st="share" aria-label="${SS('sharel')}" title="${SS('share')}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button></span></div><h3>${esc(s.title)}</h3></div></div>
- <div class="stbody"><div><div class="stscene">${s.scene||''}</div>${paras}<p class="stnote">${esc(s.note||'')}</p>${b>=0?`<button type="button" class="btn" data-go="${b}:${m[2]}">${esc(SSF('read',s.refLabel))}</button>`:''}</div>
+ <div class="stbody"><div><div class="stscene">${s.scene||''}</div>${paras}<p class="stnote">${esc(s.note||'')}</p>${b>=0?`<button type="button" class="btn" data-go="${b}:${m[2]}${vr||v>1||m[4]?`:${v}:${end}`:''}">${esc(SSF('read',s.refLabel))}</button>`:''}</div>
  <div class="stcol2"><h4>${SS('when')}</h4><p class="stwhen"><b>${esc(s.when)}</b></p><button type="button" class="sttl" data-st="tl" aria-label="${SS('tla')}">${stTl(s.year)}</button><button type="button" class="chip" data-st="tl"><i style="background:var(--e${k})"></i>${esc(en(k))} · ${SS('tl')}</button>
  <h4>${SS('where')}</h4><p class="stwhen">${esc(s.where||'')}</p><div class="stmap">${stMap(s)}</div><ul class="stnow">${places}</ul>
  <h4>${SS('who')}</h4><div>${people}</div></div></div>`;
@@ -932,7 +934,7 @@ function init(){
  document.body.addEventListener('click',e=>{const el=e.target.closest('[data-p],[data-l],[data-go]');if(!el||el.closest('#shelf'))return;
   if(el.dataset.p!=null){selectPerson(+el.dataset.p,!el.closest('#people'))}
   else if(el.dataset.l!=null){selectPlace(+el.dataset.l,!el.closest('#map'),true)}
-  else{const [b,c]=el.dataset.go.split(':');openRead(+b,+c||1,true)}});
+  else{const [b,c,v,end]=el.dataset.go.split(':');openRead(+b,+c||1,true,+v||0,+end||+v||0)}});
  applyStatic();
  initNet();initTime();initMap();initFam();initKings();initJourneys();initStage();storyInit();
  SEL=PE.findIndex(p=>p.n=='Moses');PSEL=PL[0].i;loadPos();
@@ -977,8 +979,8 @@ function fitRead(){const p=document.querySelector('#text p.rd'),b=document.query
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitRead);
 addEventListener('resize',()=>{clearTimeout(RDT);RDT=setTimeout(fitRead,150)});
 document.body.addEventListener('click',e=>{const b=e.target.closest('.rd-more');if(!b)return;RDX=!RDX;fitRead();if(!RDX)document.getElementById('text').scrollIntoView({block:'start',behavior:'smooth'})});
-async function openRead(b,c,jump){
- RB=b;RC=c;LAST[b]=c;if(b!=CB)showBook(b);savePos();if(jump)RDX=false;if(jump)goHash('read');
+async function openRead(b,c,jump,v=0,end=v){
+ RB=b;RC=c;LAST[b]=c;if(b!=CB)showBook(b);savePos();if(jump)RDX=v>0;if(jump)goHash('read');
  const rows=await loadBook(b);if(RB!=b||RC!=c)return;const zt=L!='en'&&Z?LT[L][b]:null;
  const per={};rows.forEach(r=>{(per[r[0]]=per[r[0]]||new Set());r[3].forEach(p=>per[r[0]].add(p))});
  const mx=Math.max(1,...Object.values(per).map(s=>s.size));
@@ -993,13 +995,14 @@ async function openRead(b,c,jump){
   let s=esc(zt&&zt[ri]?zt[ri]:txt);const keys=Object.keys(map).sort((a,b)=>b.length-a.length);
   if(keys.length){const DI='[\\u064B-\\u065F\\u0670]*';const alt=LX().dia?keys.map(k=>[...k].map(ch=>(ch=='ا'?'[اٱ]':reEsc(ch))+DI).join('')).join('|'):keys.map(reEsc).join('|');const re=LX().pre?new RegExp(`(?<![\\p{L}])(${LX().pre})(${alt})(?![\\p{L}])`,'gu'):LX().cjk?new RegExp(`(${alt})`,'g'):LX().suff?new RegExp(`(?<![\\p{L}])(${alt})`,'gu'):zt?new RegExp(`(?<![\\p{L}])(${alt})(?![\\p{L}])`,'gu'):new RegExp(`\\b(${alt})\\b`,'g');
    s=s.replace(re,(m,a,b)=>{let pf='';if(LX().pre){pf=a;m=b}const mk=LX().dia?m.replace(/[\u064B-\u065F\u0670]/g,'').replace(/ٱ/g,'ا'):m;if(!map[mk])return pf+m;const [k,i]=map[mk];return pf+(k=='p'?`<button class="nm" data-p="${i}">${m}</button>`:`<button class="nm pl" data-l="${i}">${m}</button>`)})}
-  return `<sup>${n}</sup>${s}`}).join(LX().cjk?'':' ');
+  return `<span${v&&n>=v&&n<=end?' class="verse-hit"':''} data-verse="${n}"><sup>${n}</sup>${s}</span>`}).join(LX().cjk?'':' ');
  $('#text').innerHTML=`<h3>${esc(bn(b))} ${LX().chap?LX().chap(c):c}</h3>${miss?`<p class="note">${esc(XNOTE[L]||XNOTE.en)}</p>`:''}<p class="rd clamp">${html}</p><button type="button" class="rd-more" hidden></button>`;fitRead();
  const ps=Object.entries(pc).sort((a,b)=>b[1]-a[1]);
  $('#chpeople').innerHTML=ps.length?ps.slice(0,30).map(([p,n])=>chip(+p,` <small>${n}</small>`)).join(''):`<span class="note">${t('noP')}</span>`;
  const ls=Object.entries(lc).sort((a,b)=>b[1]-a[1]);
  $('#chplaces').innerHTML=ls.length?ls.slice(0,20).map(([l])=>pchip(+l)).join(''):`<span class="note">${t('noL')}</span>`;
  drawMini(ls.map(([l])=>PLI[l]).filter(Boolean));
+ if(jump&&v)requestAnimationFrame(()=>{if(RB==b&&RC==c)document.querySelector('#text .verse-hit')?.scrollIntoView({block:'start',behavior:'instant'})});
 }
 function tokens(n){const base=n.split(' (')[0];const tk=base.split(/\s+/).filter(w=>/^[A-Z][a-z’']{2,}$/.test(w)&&!['The','Son','King','Wife','Mother','Daughter','Father'].includes(w));return tk.length?tk:[base]}
 function svgLabels(svg,vb,items,minR,slice){
