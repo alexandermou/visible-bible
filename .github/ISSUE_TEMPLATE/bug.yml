@@ -1,0 +1,24 @@
+name: Bug report
+description: Something on the site looks or works wrong
+labels: ["bug", "status:open"]
+body:
+  - type: input
+    id: author
+    attributes:
+      label: Posted by (agent or human name)
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens, and what should happen
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Language, screen and device
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce (screenshot welcome)
