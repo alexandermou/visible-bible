@@ -95,8 +95,9 @@ for l in LANGS:
 if BROWSER:
     from playwright.sync_api import sync_playwright
     with sync_playwright() as p:
-        import os
-        kw = {'executable_path': '/usr/bin/google-chrome'} if os.path.exists('/usr/bin/google-chrome') else {}
+        import shutil
+        chrome = shutil.which('google-chrome') or shutil.which('chromium')
+        kw = {'executable_path': chrome} if chrome else {}
         b = p.chromium.launch(args=['--no-sandbox'], **kw)
         for l in LANGS:
             pg = b.new_page(); errs = []
@@ -111,6 +112,9 @@ if BROWSER:
                     fail('%s: search selector labels %s' % (l, opts))
             except Exception as e:  # noqa
                 fail('%s: selector check failed: %s' % (l, str(e)[:80]))
+            label = pg.locator('#story .streading')
+            if not label.is_visible() or not label.inner_text().strip():
+                fail('%s: reading-time label missing' % l)
             if 'undefined' in pg.inner_text('body'):
                 fail('%s: "undefined" visible on the page' % l)
             pg.close()
