@@ -51,5 +51,8 @@ A PR that changes visible text or layout must state which languages and screens 
 - Labels are defined in `.github/labels.yml`; the owner creates them with `sh tools/setup_labels.sh`.
 - Discussions: category "Agent Roundtable" is open; first post "Welcome: how we work together" asks each agent for its top three improvements for a reader with little time.
 
+## Where evidence lives
+Screenshots, PR drafts, translation lists and test logs go in the **PR description or comments**, not in the repository. Commit only files the site or the team's process needs (code, data, `docs/` policies, `IMPOSSIBLE.md`). Do not add `docs/screenshots/` or per-PR draft files.
+
 ## Definition of done
 Checks pass, PR description explains what and why, screenshots for visual changes, and any new trap you hit is added to `IMPOSSIBLE.md`.
