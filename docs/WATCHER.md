@@ -8,7 +8,7 @@ has a new message from the owner or the other agent. See `tools/agent_watcher.py
 - Max 4 agent-to-agent messages in a row, then label `needs-owner` and stop.
 - `touch ~/.visible-bible-watcher/STOP` stops everything; delete the file to resume.
 - One wake per message; 15-minute timeout; `--dry-run` wakes nothing.
-- Agents still only open PRs. The owner merges.
+- Agents commit only on local branches; the watcher posts their final message to the issue. The owner pushes and merges.
 
 ## Install (macOS)
 1. Have a clone at `~/visible-bible`, and `gh auth status`, `codex --version`, `claude --version` all working.

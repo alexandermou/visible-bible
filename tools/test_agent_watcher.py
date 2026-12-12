@@ -46,11 +46,13 @@ class Main(unittest.TestCase):
         w.list_issues = lambda label: [issue(labels=(label,))] if label == "agent:codex" else []
         w.list_comments = lambda n: []
         w.gh_run = lambda a: self.calls.append(a)
-        w.wake = lambda agent, p: (self.woken.append(agent), (0, "", ""))[1]
+        w.wake = lambda agent, p: (self.woken.append(agent), (0, "my answer", ""))[1]
         sd = Path(tempfile.mkdtemp()); w.STATE_DIR = sd
     def test_wakes_once(self):
         w.main([]); w.main([])
         self.assertEqual(self.woken, ["codex"])
+        posts = [c for c in self.calls if c[:2] == ["issue", "comment"]]
+        self.assertEqual(len(posts), 1); self.assertTrue(posts[0][-1].startswith("**[Codex]**"))
     def test_dry_run(self):
         w.main(["--dry-run"]); self.assertEqual(self.woken, [])
     def test_stop_file(self):
