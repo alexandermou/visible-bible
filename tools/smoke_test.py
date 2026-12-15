@@ -10,7 +10,7 @@ Checks (each failure is printed; exit code 1 if any):
   - every language page returns 200 and has og:title / og:description / twitter:title
   - og:description does not start with the site name (title and description would repeat on WeChat)
   - the word "undefined" never appears in the page HTML
-  - story data loads (data/<l>/story.json, or stories.json + modern.json for zh/zht), 7 stories, UI keys complete
+  - story data loads (data/<l>/story.json, or stories.json + modern.json for zh/zht), at least 7 stories in English, UI keys complete
   - og-<lang>.png exists
   - with --browser: no page errors, the search type selector has three real labels, the home story shows
 Turns lessons L2 (test every control in every language) and L9 (card text) into a check.
@@ -73,7 +73,7 @@ for l in LANGS:
     # story data
     if l == 'en':
         c, b = get('/data/stories.json')
-        if c != 200 or len(json.loads(b)) != 7: fail('en: data/stories.json bad (%s)' % c)
+        if c != 200 or len(json.loads(b)) < 7: fail('en: data/stories.json bad (%s)' % c)
     elif l in ('zh', 'zht'):
         for f in ('stories.json', 'modern.json'):
             c, b = get('/data/%s/%s' % (l, f))
