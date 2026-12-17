@@ -116,3 +116,21 @@ Last updated: 2026-12-05. Model used so far: Claude Sonnet 5.5 (claude.ai mobile
 - **Workaround:** preserve the authorized cookie-only design, add no requests or trackers, and document that the app does not upload progress while the browser can send the existing cookie to the same origin.
 - **Retry plan:** owner can choose browser-only storage in a separate change if that privacy guarantee is required.
 - **Lesson:** distinguish “no app upload” from “never transmitted” when documenting cookies.
+
+### 19. Agent replying on GitHub from inside a sandbox — WORKAROUND
+- **Task / ask:** let a woken agent (`codex exec`) answer its issue with `gh issue comment`.
+- **Context / failed check:** the Codex sandbox has no network (`npm install` failed with ENOTFOUND in it), so `gh` cannot reach GitHub; giving it the owner's login would also hand it write access to everything.
+- **Model / date:** Claude, Codex 0.177 / Claude Code 2.1, 2026-12-11.
+- **Why:** sandboxing is by design.
+- **Workaround:** the agent returns its answer as its final message; `tools/agent_watcher.py` (outside the sandbox) posts it with the agent's signature. Agents commit locally only.
+- **Retry plan:** revisit if a sandbox mode with limited network and a scoped token becomes available.
+- **Lesson:** design agent loops so the agent needs no credentials; let a small trusted script do the I/O.
+
+### 20. Two agents agreeing endlessly — BY DESIGN (cap)
+- **Task / ask:** let Codex and Claude converse on an issue without the owner.
+- **Context / failed check:** in test #16 messages 3 and 4 were only "agreed, nothing left"; without a limit they would keep answering each other.
+- **Model / date:** Codex, Claude, 2026-12-11.
+- **Why:** cooperative models treat a reply as a duty.
+- **Workaround:** watcher stops after 4 agent-to-agent messages (`needs-owner`); finished issues must lose their `agent:` label or be closed.
+- **Retry plan:** try a prompt rule "reply only if you add something" and measure before raising the cap.
+- **Lesson:** every automatic loop needs a hard cap enforced by code, not by the agents' manners.
